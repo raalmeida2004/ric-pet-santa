@@ -190,3 +190,15 @@
   backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.4);
 }
+/*
+ * Landing page dark mode (toggled by the moon/sun button, which adds .ps-dark).
+ * Grey and red text is written for a light background, so on the dark
+ * background lighten it - except inside panels that stay white in dark mode
+ * (e.g. the portrait studio), where the normal dark text is still correct.
+ */
+.ps-dark :is(.text-slate-500, .text-slate-600, .text-slate-700):not(:is(.bg-white, .bg-slate-50, .bg-slate-100, .bg-red-50, .bg-red-100, .bg-emerald-50), :is(.bg-white, .bg-slate-50, .bg-slate-100, .bg-red-50, .bg-red-100, .bg-emerald-50) *) {
+  color: var(--color-slate-300);
+}
+.ps-dark :is(.text-red-600, .text-red-700):not(:is(.bg-white, .bg-slate-50, .bg-slate-100, .bg-red-50, .bg-red-100), :is(.bg-white, .bg-slate-50, .bg-slate-100, .bg-red-50, .bg-red-100) *) {
+  color: var(--color-red-400);
+}

@@ -79,7 +79,7 @@ export default function PetsSantaLanding() {
   };
 
   return (
-    <div className={`min-h-screen flex flex-col justify-between transition-colors duration-300 ${isDarkMode ? 'bg-slate-950 text-slate-100' : 'bg-slate-50/50 text-slate-800'}`}>
+    <div className={`min-h-screen flex flex-col justify-between transition-colors duration-300 ${isDarkMode ? 'ps-dark bg-slate-950 text-slate-100' : 'bg-slate-50/50 text-slate-800'}`}>
       
       {/* 1. Header (Navbar) */}
       <header className={`sticky top-0 z-40 backdrop-blur-md border-b transition-colors ${
@@ -111,7 +111,7 @@ export default function PetsSantaLanding() {
               className={`${isDarkMode ? 'text-slate-300 hover:text-white' : 'text-slate-600 hover:text-red-600'} transition flex items-center gap-1`}
             >
               <span>Portrait Creator</span>
-              <span className="bg-red-100 text-red-700 text-[9px] px-1.5 py-0.5 rounded-full font-bold">New</span>
+              <span className="bg-red-100 text-red-700 text-xs px-1.5 py-0.5 rounded-full font-bold">New</span>
             </button>
             <Link
               href="/billing"
@@ -124,7 +124,7 @@ export default function PetsSantaLanding() {
           {/* Actions Desk */}
           <div className="flex items-center gap-4">
             {/* Live Clock Indicator */}
-            <span className="hidden lg:inline-block text-[10px] text-slate-400 font-mono font-medium">
+            <span className="hidden lg:inline-block text-xs text-slate-600 font-mono font-medium">
               🕒 {utcTime}
             </span>
 
@@ -168,7 +168,7 @@ export default function PetsSantaLanding() {
                   <span className={`text-sm font-bold ${isDarkMode ? 'text-slate-100' : 'text-slate-800'}`}>
                     {user.name}
                   </span>
-                  <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform ${isUserMenuOpen ? 'rotate-180' : ''}`} />
+                  <ChevronDown className={`h-4 w-4 text-slate-600 transition-transform ${isUserMenuOpen ? 'rotate-180' : ''}`} />
                 </button>
 
                 {isUserMenuOpen && (
@@ -181,7 +181,7 @@ export default function PetsSantaLanding() {
                       <p className={`text-sm font-bold truncate ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
                         {user.name}
                       </p>
-                      <p className="text-[11px] text-slate-400 truncate">{user.email}</p>
+                      <p className="text-xs text-slate-600 truncate">{user.email}</p>
                     </div>
                     <Link
                       href="/creations"
@@ -250,7 +250,7 @@ export default function PetsSantaLanding() {
               Create a <span className="text-red-600 font-serif italic font-normal tracking-wide bg-gradient-to-r from-red-600 to-rose-500 bg-clip-text text-transparent px-1">Christmas Portrait</span> <br /> of Your Pet
             </h1>
 
-            <p className="text-slate-500 text-sm sm:text-base mt-4 font-medium max-w-2xl mx-auto leading-relaxed">
+            <p className="text-slate-700 text-sm sm:text-base mt-4 font-medium max-w-2xl mx-auto leading-relaxed">
               Upload a photo and instantly dress your pet in Santa, Elf, or Reindeer outfits—perfect for adorable holiday cards, stickers, and family letters.
             </p>
           </div>
@@ -271,7 +271,7 @@ export default function PetsSantaLanding() {
             }`}>
               AI Christmas Pet Photo Templates
             </h2>
-            <p className="text-slate-500 text-xs sm:text-sm mt-3 max-w-2xl mx-auto leading-relaxed">
+            <p className="text-slate-700 text-xs sm:text-sm mt-3 max-w-2xl mx-auto leading-relaxed">
               Upload a photo of your pet and let AI turn it into a festive holiday portrait. Dress your pet in Santa, Elf, or Reindeer outfits, add cozy winter scenes, Christmas trees, lights, and gifts—no manual photoshop editing needed. Just upload, design, and download your Christmas card online completely free.
             </p>
 
@@ -290,7 +290,7 @@ export default function PetsSantaLanding() {
             }`}>
               Features
             </h2>
-            <p className="text-slate-500 text-xs sm:text-sm mt-2">
+            <p className="text-slate-700 text-xs sm:text-sm mt-2">
               Everything you need to create festive pet portraits in seconds. Our AI handles the lighting, shadows, and composition.
             </p>
           </div>
@@ -312,12 +312,12 @@ export default function PetsSantaLanding() {
                   <h4 className={`font-bold text-base mb-2 ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
                     {feat.title}
                   </h4>
-                  <p className="text-xs text-slate-500 leading-relaxed font-semibold">
+                  <p className="text-xs text-slate-700 leading-relaxed font-semibold">
                     {feat.description}
                   </p>
                 </div>
                 <div className="mt-4 pt-4 border-t border-slate-100/10 text-right">
-                  <span className="text-[10px] text-red-500 uppercase font-extrabold tracking-widest">Pets Santa Premium</span>
+                  <span className="text-xs text-red-700 uppercase font-extrabold tracking-widest">Pets Santa Premium</span>
                 </div>
               </div>
             ))}
@@ -336,7 +336,7 @@ export default function PetsSantaLanding() {
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif italic leading-tight text-white font-semibold">
                 Made for Pet Lovers, <br /> Built for the Holidays
               </h2>
-              <p className="text-red-100 text-sm sm:text-base leading-relaxed font-semibold max-w-xl">
+              <p className="text-white text-sm sm:text-base leading-relaxed font-semibold max-w-xl">
                 Pets Santa helps you turn everyday pet snaps into festive high-fidelity holiday portraits you&apos;ll actually want to share. No complicated canvas tools, editing skills, or layout experience—just upload and generate.
               </p>
 
@@ -375,8 +375,8 @@ export default function PetsSantaLanding() {
                 <div className="absolute bottom-4 left-4 bg-white text-slate-800 p-3 rounded-2xl shadow-xl flex items-center gap-2.5 max-w-[200px] border border-slate-100">
                   <div className="text-xl">🎁</div>
                   <div className="text-left">
-                    <h5 className="text-[11px] font-extrabold text-slate-900 leading-none">Instant Magic</h5>
-                    <p className="text-[9px] text-slate-400 mt-0.5 leading-none font-bold">Perfect gift for owners</p>
+                    <h5 className="text-xs font-extrabold text-slate-900 leading-none">Instant Magic</h5>
+                    <p className="text-xs text-slate-600 mt-0.5 leading-none font-bold">Perfect gift for owners</p>
                   </div>
                 </div>
               </div>
@@ -396,7 +396,7 @@ export default function PetsSantaLanding() {
               }`}>
                 What Pet Owners Are Saying
               </h2>
-              <p className="text-slate-500 text-xs sm:text-sm mt-2">
+              <p className="text-slate-700 text-xs sm:text-sm mt-2">
                 Adorable reviews from pet parents who decorated their holidays with our AI portraits.
               </p>
             </div>
@@ -419,7 +419,7 @@ export default function PetsSantaLanding() {
                       ))}
                     </div>
                     {/* Quote text */}
-                    <p className="text-xs sm:text-sm text-slate-500 leading-relaxed italic font-medium">
+                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic font-medium">
                       {t.quote}
                     </p>
                   </div>
@@ -436,7 +436,7 @@ export default function PetsSantaLanding() {
                       <h5 className={`text-xs font-extrabold ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
                         {t.author}
                       </h5>
-                      <p className="text-[10px] text-red-500 uppercase font-extrabold tracking-widest">
+                      <p className="text-xs text-red-700 uppercase font-extrabold tracking-widest">
                         {t.role}
                       </p>
                     </div>
@@ -460,7 +460,7 @@ export default function PetsSantaLanding() {
             }`}>
               Frequently Asked Questions
             </h2>
-            <p className="text-slate-500 text-xs sm:text-sm mt-2">
+            <p className="text-slate-700 text-xs sm:text-sm mt-2">
               Common questions about Pets Santa holiday portraits.
             </p>
           </div>
@@ -485,7 +485,7 @@ export default function PetsSantaLanding() {
                     <span className={isDarkMode ? 'text-white' : 'text-slate-950'}>
                       {faq.question}
                     </span>
-                    <ChevronDown className={`w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200 ${
+                    <ChevronDown className={`w-5 h-5 text-slate-600 shrink-0 transition-transform duration-200 ${
                       isOpen ? 'rotate-180 text-red-500' : ''
                     }`} />
                   </button>
@@ -493,7 +493,7 @@ export default function PetsSantaLanding() {
                   {/* Collapse Answer frame */}
                   {isOpen && (
                     <div className={`px-6 pb-5 text-xs sm:text-sm leading-relaxed border-t ${
-                      isDarkMode ? 'text-slate-300 border-slate-800' : 'text-slate-500 border-red-100/10'
+                      isDarkMode ? 'text-slate-200 border-slate-800' : 'text-slate-700 border-red-100/10'
                     }`}>
                       <p className="font-medium pt-3">{faq.answer}</p>
                     </div>
@@ -514,7 +514,7 @@ export default function PetsSantaLanding() {
             <h2 className="text-3xl sm:text-4xl font-serif text-white font-semibold">
               Ready to Make Your Pet&apos;s <br /> <span className="italic">Christmas Portrait</span>?
             </h2>
-            <p className="text-slate-400 text-xs sm:text-sm max-w-sm mx-auto leading-relaxed font-semibold">
+            <p className="text-slate-300 text-sm max-w-sm mx-auto leading-relaxed font-semibold">
               Upload a photo of your cozy puppy, fluffy cat, or cute pet companion and generate your first festive card look in seconds.
             </p>
 
@@ -534,7 +534,7 @@ export default function PetsSantaLanding() {
               </button>
             </div>
             
-            <p className="text-[10px] text-slate-500 font-bold tracking-wide">
+            <p className="text-xs text-slate-300 font-bold tracking-wide">
               🔒 No credit card or registration required to try.
             </p>
           </div>
@@ -544,24 +544,24 @@ export default function PetsSantaLanding() {
 
       {/* 9. Footer */}
       <footer className={`py-12 border-t transition-colors ${
-        isDarkMode ? 'bg-slate-900 border-slate-800 text-slate-400' : 'bg-white border-slate-100 text-slate-500'
+        isDarkMode ? 'bg-slate-900 border-slate-800 text-slate-300' : 'bg-white border-slate-100 text-slate-700'
       }`}>
         <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-12 gap-8 text-left text-xs">
           
           {/* Logo & Info column */}
           <div className="md:col-span-6 space-y-3">
             <BrandLogo size="sm" />
-            <p className="leading-relaxed max-w-sm font-semibold text-[11px] text-slate-400">
+            <p className="leading-relaxed max-w-sm font-semibold text-xs">
               Make beautiful, customizable holiday portraits in seconds. Dress your furry friends in standard high-fidelity Christmas outfits using the power of interactive browser design.
             </p>
-            <p className="text-[10px] text-slate-400 font-mono">
+            <p className="text-xs font-mono">
               © 2026 Pets Santa. All rights registered. Made with holiday love 🐾
             </p>
           </div>
 
           {/* Product links */}
           <div className="md:col-span-3 space-y-2 text-left">
-            <h5 className={`font-extrabold text-[11px] uppercase tracking-widest ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
+            <h5 className={`font-extrabold text-xs uppercase tracking-widest ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
               Product
             </h5>
             <ul className="space-y-1.5 font-bold">
@@ -585,7 +585,7 @@ export default function PetsSantaLanding() {
 
           {/* Legal Links */}
           <div className="md:col-span-3 space-y-2 text-left">
-            <h5 className={`font-extrabold text-[11px] uppercase tracking-widest ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
+            <h5 className={`font-extrabold text-xs uppercase tracking-widest ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
               Legal Policies
             </h5>
             <ul className="space-y-1.5 font-bold">

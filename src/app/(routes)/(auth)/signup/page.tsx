@@ -30,7 +30,7 @@ export default function SignUpPage() {
           <h1 className="text-2xl font-extrabold tracking-tight text-slate-900">
             Create Account
           </h1>
-          <p className="mt-2 text-sm text-slate-500">
+          <p className="mt-2 text-sm text-slate-700">
             Join Pets Santa and start making festive pet portraits
           </p>
         </div>
@@ -38,7 +38,7 @@ export default function SignUpPage() {
         <SignUpForm />
 
         <div className="flex items-center justify-center gap-2">
-          <small className="text-sm text-slate-500">
+          <small className="text-sm text-slate-700">
             Already have an account?
           </small>
           <Link
@@ -53,7 +53,7 @@ export default function SignUpPage() {
       {/* Back to home */}
       <Link
         href="/"
-        className="z-10 mt-6 flex items-center gap-1.5 text-sm font-semibold text-slate-400 transition-colors hover:text-slate-600"
+        className="z-10 mt-6 flex items-center gap-1.5 text-sm font-semibold text-slate-600 transition-colors hover:text-slate-600"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Home

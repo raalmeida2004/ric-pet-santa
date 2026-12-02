@@ -73,7 +73,7 @@ function RedeemGiftCode({ onRedeemed }: { onRedeemed: () => void }) {
 
   return (
     <section className="mb-10 rounded-3xl border border-slate-100 bg-white shadow-sm p-7">
-      <div className="flex items-center gap-2 text-slate-500 text-xs font-bold uppercase tracking-widest">
+      <div className="flex items-center gap-2 text-slate-700 text-xs font-bold uppercase tracking-widest">
         <Gift className="w-4 h-4 text-red-500" /> Have a gift code?
       </div>
       <form onSubmit={handleSubmit} className="mt-4 flex flex-col sm:flex-row gap-3">
@@ -165,7 +165,7 @@ function BillingPageContent() {
         <div className="flex items-center justify-between mb-8">
           <div>
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900">Billing</h1>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-slate-700 mt-1">
               Manage your credits, view payment history and usage.
             </p>
           </div>
@@ -210,24 +210,24 @@ function BillingPageContent() {
             {/* Credits balance card */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 mb-10">
               <div className="rounded-3xl border border-slate-100 bg-white shadow-sm p-7">
-                <div className="flex items-center gap-2 text-slate-500 text-xs font-bold uppercase tracking-widest">
+                <div className="flex items-center gap-2 text-slate-700 text-xs font-bold uppercase tracking-widest">
                   <Coins className="w-4 h-4 text-amber-500" /> Credits remaining
                 </div>
                 <div className="mt-3 text-5xl font-black text-slate-900">
                   {isLoading && !data ? '—' : data?.credits ?? 0}
                 </div>
-                <p className="text-xs text-slate-400 mt-2 font-semibold">
+                <p className="text-xs text-slate-600 mt-2 font-semibold">
                   Each portrait generation uses 20 credits.
                 </p>
               </div>
               <div className="rounded-3xl border border-slate-100 bg-white shadow-sm p-7">
-                <div className="flex items-center gap-2 text-slate-500 text-xs font-bold uppercase tracking-widest">
+                <div className="flex items-center gap-2 text-slate-700 text-xs font-bold uppercase tracking-widest">
                   <CreditCard className="w-4 h-4 text-red-500" /> Total purchases
                 </div>
                 <div className="mt-3 text-5xl font-black text-slate-900">
                   {isLoading && !data ? '—' : data?.payments.length ?? 0}
                 </div>
-                <p className="text-xs text-slate-400 mt-2 font-semibold">
+                <p className="text-xs text-slate-600 mt-2 font-semibold">
                   Lifetime successful payments.
                 </p>
               </div>
@@ -241,7 +241,7 @@ function BillingPageContent() {
               <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-100 bg-slate-50/60 text-left text-[11px] uppercase tracking-wider text-slate-400">
+                    <tr className="border-b border-slate-100 bg-slate-50/60 text-left text-xs uppercase tracking-wider text-slate-600">
                       <th className="px-5 py-3 font-bold">Date</th>
                       <th className="px-5 py-3 font-bold">Amount</th>
                       <th className="px-5 py-3 font-bold">Credits</th>
@@ -266,7 +266,7 @@ function BillingPageContent() {
                       ))
                     ) : (
                       <tr>
-                        <td colSpan={4} className="px-5 py-10 text-center text-slate-400 font-medium">
+                        <td colSpan={4} className="px-5 py-10 text-center text-slate-600 font-medium">
                           {isLoading ? 'Loading…' : 'No payments yet.'}
                         </td>
                       </tr>
@@ -282,7 +282,7 @@ function BillingPageContent() {
               <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
                 <table className="w-full text-sm">
                   <thead>
-                    <tr className="border-b border-slate-100 bg-slate-50/60 text-left text-[11px] uppercase tracking-wider text-slate-400">
+                    <tr className="border-b border-slate-100 bg-slate-50/60 text-left text-xs uppercase tracking-wider text-slate-600">
                       <th className="px-5 py-3 font-bold">Date</th>
                       <th className="px-5 py-3 font-bold">Type</th>
                       <th className="px-5 py-3 font-bold">Change</th>
@@ -300,12 +300,12 @@ function BillingPageContent() {
                             {t.amount >= 0 ? `+${t.amount}` : t.amount}
                           </td>
                           <td className="px-5 py-3.5 text-slate-900 font-semibold">{t.balanceAfter}</td>
-                          <td className="px-5 py-3.5 text-slate-500">{t.description ?? '—'}</td>
+                          <td className="px-5 py-3.5 text-slate-700">{t.description ?? '—'}</td>
                         </tr>
                       ))
                     ) : (
                       <tr>
-                        <td colSpan={5} className="px-5 py-10 text-center text-slate-400 font-medium">
+                        <td colSpan={5} className="px-5 py-10 text-center text-slate-600 font-medium">
                           {isLoading ? 'Loading…' : 'No credit activity yet.'}
                         </td>
                       </tr>
@@ -325,7 +325,7 @@ export default function BillingPage() {
   return (
     <React.Suspense
       fallback={
-        <main className="min-h-screen bg-slate-50/50 flex items-center justify-center text-slate-500">
+        <main className="min-h-screen bg-slate-50/50 flex items-center justify-center text-slate-700">
           Loading…
         </main>
       }

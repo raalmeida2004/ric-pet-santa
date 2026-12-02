@@ -75,7 +75,7 @@ export default function BeforeAfterSlider() {
           </div>
         </div>
       </div>
-      <p className="text-center text-xs text-slate-400 mt-3 font-semibold">
+      <p className="text-center text-xs text-slate-600 mt-3 font-semibold">
         Drag or swipe the red handle left and right to inspect the furry Christmas portrait transformation!
       </p>
     </div>

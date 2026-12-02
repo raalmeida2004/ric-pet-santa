@@ -63,7 +63,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
         <button
           onClick={onClose}
           aria-label="Close"
-          className="absolute right-5 top-5 text-slate-400 transition-colors hover:text-slate-600"
+          className="absolute right-5 top-5 text-slate-600 transition-colors hover:text-slate-600"
         >
           <X className="h-5 w-5" />
         </button>
@@ -78,7 +78,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
           <h3 className="text-2xl font-extrabold tracking-tight text-slate-900">
             Log in to save and download
           </h3>
-          <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-slate-500">
+          <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-slate-700">
             Sign in to keep your creations and unlock premium quality for your
             pet portraits.
           </p>
@@ -101,7 +101,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
             <div className="absolute inset-0 flex items-center">
               <div className="w-full border-t border-slate-100" />
             </div>
-            <div className="relative flex justify-center text-[10px] font-bold uppercase tracking-widest text-slate-400">
+            <div className="relative flex justify-center text-xs font-bold uppercase tracking-widest text-slate-600">
               <span className="bg-white px-3">Or</span>
             </div>
           </div>
@@ -126,7 +126,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
         </div>
 
         {/* Footer */}
-        <p className="mx-auto mt-7 max-w-xs text-center text-[10px] font-semibold uppercase leading-relaxed tracking-wider text-slate-400">
+        <p className="mx-auto mt-7 max-w-xs text-center text-xs font-semibold uppercase leading-relaxed tracking-wider text-slate-600">
           Powered by Better Auth. By continuing, you agree to our Terms of
           Service and Privacy Policy.
         </p>

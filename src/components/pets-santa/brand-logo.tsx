@@ -18,17 +18,17 @@ const sizeClasses: Record<
   sm: {
     icon: "h-7 w-7",
     title: "text-xl",
-    subtitle: "text-[8px]",
+    subtitle: "text-[10px]",
   },
   md: {
     icon: "h-8 w-8",
     title: "text-xl",
-    subtitle: "text-[8px]",
+    subtitle: "text-[10px]",
   },
   lg: {
     icon: "h-12 w-12",
     title: "text-3xl",
-    subtitle: "text-[9px]",
+    subtitle: "text-[10px]",
   },
 };
 
@@ -68,7 +68,7 @@ export default function BrandLogo({
           {showSubtitle && (
             <span
               className={cn(
-                "mt-1 block font-mono font-bold uppercase tracking-widest text-slate-400",
+                "mt-1 block font-mono font-bold uppercase tracking-widest text-slate-600",
                 classes.subtitle,
               )}
             >

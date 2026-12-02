@@ -50,7 +50,7 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
         }`}>
           Bring Christmas Joy to Your Pet's Photo
         </h2>
-        <p className="text-slate-500 text-sm sm:text-base mt-4 max-w-2xl mx-auto leading-relaxed">
+        <p className="text-slate-700 text-sm sm:text-base mt-4 max-w-2xl mx-auto leading-relaxed">
           One simple pack. Top up your credits and generate festive portraits whenever inspiration strikes—no recurring subscriptions.
         </p>
       </div>
@@ -63,7 +63,7 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
             : 'bg-white border-2 border-red-500 shadow-2xl shadow-red-100'
         }`}>
           {/* Best value Badge wrapper */}
-          <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-red-600 text-white text-[10px] font-extrabold uppercase tracking-widest px-6 py-1.5 rounded-full shadow-lg">
+          <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs font-extrabold uppercase tracking-widest px-6 py-1.5 rounded-full shadow-lg">
             BEST VALUE
           </span>
 
@@ -71,7 +71,7 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
             <h3 className={`text-3xl font-extrabold tracking-tight ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
               Holiday Pack
             </h3>
-            <p className="text-slate-400 text-sm mt-2 leading-relaxed">
+            <p className="text-slate-600 text-sm mt-2 leading-relaxed">
               Perfect for sharing with family and friends.
             </p>
 
@@ -79,7 +79,7 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
               <div className={`text-6xl font-black tracking-tight ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
                 $10
               </div>
-              <div className="text-slate-400 text-[10px] uppercase tracking-widest font-extrabold mt-2">
+              <div className="text-slate-600 text-xs uppercase tracking-widest font-extrabold mt-2">
                 ONE-TIME PAYMENT
               </div>
             </div>
@@ -121,7 +121,7 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
         <span className="text-4xl select-none text-red-500">🛡️</span>
         <div>
           <h4 className={`text-sm font-bold ${isDarkMode ? 'text-white' : 'text-slate-950'}`}>100% Happiness Guarantee</h4>
-          <p className="text-xs text-slate-500 mt-1 leading-relaxed font-semibold">
+          <p className="text-xs text-slate-700 mt-1 leading-relaxed font-semibold">
             If the generated AI robes or custom sticker placements don't look completely adorable and festive on your furry companion, send us a ticket within 14 days and we'll issue a full, instant refund. No questions asked!
           </p>
         </div>

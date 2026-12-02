@@ -19,7 +19,7 @@ function StepHeading({ n, title, hint }: { n: number; title: string; hint?: stri
       </span>
       <div>
         <h3 className="text-lg font-bold leading-tight text-slate-900">{title}</h3>
-        {hint && <p className="mt-0.5 text-sm text-slate-600">{hint}</p>}
+        {hint && <p className="mt-0.5 text-sm font-medium text-slate-700">{hint}</p>}
       </div>
     </div>
   );
@@ -721,7 +721,7 @@ export default function PortraitStudio() {
                 </button>
               </div>
             )}
-            <p className="text-center text-sm text-slate-600 mt-3">
+            <p className="text-center text-sm font-medium text-slate-700 mt-3">
               💡 Tip: use the sticker tools on the card to add, move and resize hats and decorations.
             </p>
           </div>
@@ -761,7 +761,7 @@ export default function PortraitStudio() {
                   {generationStep === 4 && "Wrapping card together perfectly..."}
                 </p>
 
-                <p className="text-[10px] text-slate-400 mt-12 tracking-wider">
+                <p className="text-xs text-slate-300 mt-12 tracking-wider">
                   DO NOT REFRESH • {activeTaskId ? `TASK ${activeTaskId.slice(0, 8)}…` : 'AI PORTRAIT CREATION'}
                 </p>
               </div>
@@ -819,10 +819,10 @@ export default function PortraitStudio() {
                     referrerPolicy="no-referrer"
                   />
                 ) : isUploading ? (
-                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-slate-500 bg-white/70 backdrop-blur-sm">
+                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-slate-700 bg-white/70 backdrop-blur-sm">
                     <RefreshCw className="w-8 h-8 mb-2 text-red-500 animate-spin" />
                     <p className="text-xs font-bold text-red-600">Uploading your pet photo…</p>
-                    <p className="text-[10px] text-slate-400 mt-1">Saving to cloud storage</p>
+                    <p className="text-xs text-slate-600 mt-1">Saving to cloud storage</p>
                   </div>
                 ) : uploadedImage ? (
                   <img
@@ -833,15 +833,15 @@ export default function PortraitStudio() {
                   />
                 ) : (
                   /* Initial Empty Upload Box state inside card */
-                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-slate-500 bg-white/70 backdrop-blur-sm dashed-dropzone">
+                  <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center text-slate-700 bg-white/70 backdrop-blur-sm dashed-dropzone">
                     <span className="text-4xl mb-2 animate-bounce">🐶</span>
                     <p className="text-xs font-bold text-red-600">No custom photo uploaded yet</p>
-                    <p className="text-[10px] text-slate-400 mt-1 max-w-[180px]">
+                    <p className="text-xs text-slate-600 mt-1 max-w-[180px]">
                       Click "Cute Presets" or drag-and-drop a photo directly here to test!
                     </p>
                     <button
                       onClick={() => fileInputRef.current?.click()}
-                      className="mt-3 px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-[10px] font-extrabold uppercase shadow"
+                      className="mt-3 px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white rounded-lg text-xs font-extrabold uppercase shadow"
                     >
                       Browse Device
                     </button>
@@ -894,7 +894,7 @@ export default function PortraitStudio() {
 
               {/* Watermark branding sign off footer */}
               <div className="absolute bottom-4 left-0 right-0 text-center select-none">
-                <span className="text-[9px] tracking-widest text-white/50 uppercase font-mono">
+                <span className="text-xs tracking-widest text-white/75 uppercase font-mono">
                   🎄 Pets Santa AI Portrait Generator 🎄
                 </span>
               </div>
@@ -910,7 +910,7 @@ export default function PortraitStudio() {
                   </h4>
                 </div>
                 {stickers.length > 0 && selectedStickerId && (
-                  <span className="text-[10px] bg-slate-100 text-slate-500 px-2 py-0.5 rounded font-mono">
+                  <span className="text-xs bg-slate-100 text-slate-700 px-2 py-0.5 rounded font-mono">
                     Adjusting: {stickers.find(s => s.id === selectedStickerId)?.label || 'Selected Item'}
                   </span>
                 )}
@@ -922,7 +922,7 @@ export default function PortraitStudio() {
                   <div className="grid grid-cols-2 xs:grid-cols-4 gap-2">
                     {/* Scale Controls */}
                     <div className="flex flex-col">
-                      <span className="text-[9px] font-bold text-slate-400 uppercase mb-1">Scale / Size</span>
+                      <span className="text-xs font-bold text-slate-600 uppercase mb-1">Scale / Size</span>
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => updateSelectedSticker('scale', -0.1)}
@@ -943,7 +943,7 @@ export default function PortraitStudio() {
 
                     {/* Rotation Controls */}
                     <div className="flex flex-col">
-                      <span className="text-[9px] font-bold text-slate-400 uppercase mb-1">Spin / Rotate</span>
+                      <span className="text-xs font-bold text-slate-600 uppercase mb-1">Spin / Rotate</span>
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => updateSelectedSticker('rotation', -15)}
@@ -964,7 +964,7 @@ export default function PortraitStudio() {
 
                     {/* Fine coordinate X axis */}
                     <div className="flex flex-col">
-                      <span className="text-[9px] font-bold text-slate-400 uppercase mb-1">Move Left/Right</span>
+                      <span className="text-xs font-bold text-slate-600 uppercase mb-1">Move Left/Right</span>
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => updateSelectedSticker('x', -3)}
@@ -985,7 +985,7 @@ export default function PortraitStudio() {
 
                     {/* Fine coordinate Y axis */}
                     <div className="flex flex-col">
-                      <span className="text-[9px] font-bold text-slate-400 uppercase mb-1">Move Up/Down</span>
+                      <span className="text-xs font-bold text-slate-600 uppercase mb-1">Move Up/Down</span>
                       <div className="flex items-center gap-1">
                         <button
                           onClick={() => updateSelectedSticker('y', -3)}
@@ -1013,13 +1013,13 @@ export default function PortraitStudio() {
                     >
                       <Trash2 className="w-3.5 h-3.5" /> Delete Accessory
                     </button>
-                    <span className="text-[10px] text-slate-400 font-medium">
+                    <span className="text-xs text-slate-600 font-medium">
                       💡 Click anywhere else on the card to deselect.
                     </span>
                   </div>
                 </div>
               ) : (
-                <div className="py-2.5 text-center text-xs text-slate-400 font-medium">
+                <div className="py-2.5 text-center text-xs text-slate-600 font-medium">
                   Select any active outfit sticker on the image template above to unlock scaling, positioning, and rotation keys!
                 </div>
               )}
@@ -1028,7 +1028,7 @@ export default function PortraitStudio() {
               <div className="mt-4 pt-4 border-t border-slate-100 grid grid-cols-1 md:grid-cols-12 gap-3">
                 {/* Text entry field (covers 6 columns) */}
                 <div className="md:col-span-4">
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                     Card Heading Text
                   </label>
                   <input
@@ -1042,7 +1042,7 @@ export default function PortraitStudio() {
 
                 {/* Fonts (covers 4 columns) */}
                 <div className="md:col-span-4">
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                     Heading Typeface
                   </label>
                   <div className="flex gap-1">
@@ -1050,7 +1050,7 @@ export default function PortraitStudio() {
                       <button
                         key={font}
                         onClick={() => setCardFont(font)}
-                        className={`flex-1 py-1.5 border rounded-lg text-[10px] uppercase font-bold text-center capitalize ${
+                        className={`flex-1 py-1.5 border rounded-lg text-xs uppercase font-bold text-center capitalize ${
                           cardFont === font 
                             ? 'bg-slate-800 text-white border-slate-800' 
                             : 'border-slate-200 hover:bg-slate-50 text-slate-600'
@@ -1064,7 +1064,7 @@ export default function PortraitStudio() {
 
                 {/* Colors (covers 4 columns) */}
                 <div className="md:col-span-4">
-                  <label className="block text-[10px] font-bold text-slate-500 uppercase mb-1">
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1">
                     Text Theme Color
                   </label>
                   <div className="flex items-center justify-between gap-1 mt-0.5">
@@ -1091,7 +1091,7 @@ export default function PortraitStudio() {
 
               {/* Quick Stickers Add Chest */}
               <div className="mt-4 pt-4 border-t border-slate-100">
-                <label className="block text-[10px] font-bold text-slate-500 uppercase mb-2">
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-2">
                   Add Holiday Decorations (Tap to Place)
                 </label>
                 <div className="flex flex-wrap gap-2">
@@ -1102,7 +1102,7 @@ export default function PortraitStudio() {
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-slate-100 bg-slate-50/60 hover:bg-white hover:shadow-sm text-xs transition-all tracking-wide font-medium"
                     >
                       <span className="text-lg">{st.emoji}</span>
-                      <span className="text-[10px] text-slate-600">{st.label}</span>
+                      <span className="text-xs font-medium text-slate-800">{st.label}</span>
                     </button>
                   ))}
                 </div>

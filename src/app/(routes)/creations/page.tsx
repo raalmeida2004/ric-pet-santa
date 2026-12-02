@@ -131,7 +131,7 @@ export default function CreationsPage() {
             <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 flex items-center gap-2">
               <Sparkles className="h-7 w-7 text-red-500" /> My Creations
             </h1>
-            <p className="text-sm text-slate-500 mt-1">
+            <p className="text-sm text-slate-700 mt-1">
               Your AI-generated pet portraits, including works in progress.
             </p>
           </div>
@@ -184,7 +184,7 @@ export default function CreationsPage() {
                       className="h-full w-full object-cover"
                       referrerPolicy="no-referrer"
                     />
-                    <span className="absolute bottom-2 left-2 rounded bg-black/60 px-2 py-0.5 text-[10px] font-bold text-white">
+                    <span className="absolute bottom-2 left-2 rounded bg-black/60 px-2 py-0.5 text-xs font-bold text-white">
                       Original
                     </span>
                   </div>
@@ -198,7 +198,7 @@ export default function CreationsPage() {
                           className="h-full w-full object-cover"
                           referrerPolicy="no-referrer"
                         />
-                        <span className="absolute bottom-2 left-2 rounded bg-red-600/90 px-2 py-0.5 text-[10px] font-bold text-white">
+                        <span className="absolute bottom-2 left-2 rounded bg-red-600/90 px-2 py-0.5 text-xs font-bold text-white">
                           AI Result
                         </span>
                       </>
@@ -207,7 +207,7 @@ export default function CreationsPage() {
                         {(task.status === 'waiting' || task.status === 'pending') && (
                           <Loader2 className="h-8 w-8 animate-spin text-red-500" />
                         )}
-                        <p className="text-xs font-semibold text-slate-500">
+                        <p className="text-xs font-semibold text-slate-700">
                           {task.status === 'fail'
                             ? task.failMsg ?? 'Generation failed'
                             : 'Generating your portrait…'}
@@ -220,18 +220,18 @@ export default function CreationsPage() {
                 <div className="p-4 space-y-2">
                   <div className="flex items-center justify-between gap-2">
                     <StatusBadge status={task.status} />
-                    <span className="text-[10px] text-slate-400 font-medium">
+                    <span className="text-xs text-slate-600 font-medium">
                       {formatDate(task.createdAt)}
                     </span>
                   </div>
                   <p className="text-sm font-bold text-slate-900">
                     {getOutfitLabel(task.outfitId)}
                   </p>
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-slate-700">
                     {getBackgroundLabel(task.backgroundId)}
                   </p>
                   {task.creditsDeducted && (
-                    <p className="text-[10px] font-semibold text-red-500">
+                    <p className="text-xs font-semibold text-red-500">
                       −{task.creditsCost} credits
                     </p>
                   )}
