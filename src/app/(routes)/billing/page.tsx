@@ -79,7 +79,11 @@ function RedeemGiftCode({ onRedeemed }: { onRedeemed: () => void }) {
       <form onSubmit={handleSubmit} className="mt-4 flex flex-col sm:flex-row gap-3">
         <input
           value={code}
-          onChange={(e) => setCode(e.target.value)}
+          onChange={(e) => {
+            setCode(e.target.value);
+            // Hide an old error as soon as the user starts typing a new code.
+            if (message && !message.ok) setMessage(null);
+          }}
           placeholder="Enter your code, e.g. XMAS100"
           aria-label="Gift code"
           autoComplete="off"
@@ -110,6 +114,8 @@ function BillingPageContent() {
   const [data, setData] = React.useState<BillingData | null>(null);
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
+  // Bumped by the Refresh button to reset the gift code box (input + message).
+  const [refreshCount, setRefreshCount] = React.useState(0);
 
   const loadBilling = React.useCallback(async () => {
     setIsLoading(true);
@@ -164,7 +170,10 @@ function BillingPageContent() {
             </p>
           </div>
           <button
-            onClick={() => void loadBilling()}
+            onClick={() => {
+              setRefreshCount((n) => n + 1);
+              void loadBilling();
+            }}
             className="flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-red-600 transition"
           >
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} /> Refresh
@@ -224,7 +233,7 @@ function BillingPageContent() {
               </div>
             </div>
 
-            <RedeemGiftCode onRedeemed={() => void loadBilling()} />
+            <RedeemGiftCode key={refreshCount} onRedeemed={() => void loadBilling()} />
 
             {/* Payment history (支付历史) */}
             <section className="mb-10">
