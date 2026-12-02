@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { OUTFITS, BACKGROUNDS } from '@/components/pets-santa/data';
 import BrandLogo from '@/components/pets-santa/brand-logo';
+import { downloadImage } from '@/lib/download';
 
 interface CreationTask {
   id: string;
@@ -235,15 +236,18 @@ export default function CreationsPage() {
                     </p>
                   )}
                   {task.generatedImageUrl && (
-                    <a
-                      href={task.generatedImageUrl}
-                      download
-                      target="_blank"
-                      rel="noreferrer"
+                    <button
+                      type="button"
+                      onClick={() =>
+                        void downloadImage(
+                          task.generatedImageUrl!,
+                          `Pets_Santa_AI_Portrait_${task.outfitId ?? 'pet'}.png`,
+                        )
+                      }
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700"
                     >
                       <Download className="h-3.5 w-3.5" /> Download
-                    </a>
+                    </button>
                   )}
                 </div>
               </article>

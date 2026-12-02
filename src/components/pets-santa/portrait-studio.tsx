@@ -8,6 +8,7 @@ import {
 import { toast } from 'sonner';
 import { OUTFITS, BACKGROUNDS, PRESET_PETS } from './data';
 import { Outfit, BackgroundOption, PresetPet, StickerInstance } from './types';
+import { downloadImage } from '@/lib/download';
 
 export default function PortraitStudio() {
   // Navigation & Core States
@@ -688,13 +689,10 @@ export default function PortraitStudio() {
                 <button
                   onClick={() => {
                     if (generatedImageUrl) {
-                      const link = document.createElement('a');
-                      link.download = `Pets_Santa_AI_Portrait_${selectedOutfit.id}.png`;
-                      link.href = generatedImageUrl;
-                      link.target = '_blank';
-                      document.body.appendChild(link);
-                      link.click();
-                      document.body.removeChild(link);
+                      void downloadImage(
+                        generatedImageUrl,
+                        `Pets_Santa_AI_Portrait_${selectedOutfit.id}.png`,
+                      );
                       return;
                     }
                     downloadHolidayCard();
