@@ -235,30 +235,9 @@ export default function PetsSantaLanding() {
       {/* Main Content Body */}
       <main className="flex-1">
 
-        {/* 2. Hero Section */}
-        <section className="max-w-7xl mx-auto px-6 py-12 md:py-16 text-center">
-          <div className="max-w-3xl mx-auto mb-10">
-            {/* Tagline Badge */}
-            <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-red-100 text-red-700 text-xs font-bold mb-4 animate-bounce" style={{ animationDuration: '3s' }}>
-              🎄 <span>Make Your Furry Friend 2026 Season Icon!</span>
-            </div>
-
-            {/* Beautiful Custom styled header from images */}
-            <h1 className={`text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight ${
-              isDarkMode ? 'text-white' : 'text-slate-900'
-            }`}>
-              Create a <span className="text-red-600 font-serif italic font-normal tracking-wide bg-gradient-to-r from-red-600 to-rose-500 bg-clip-text text-transparent px-1">Christmas Portrait</span> <br /> of Your Pet
-            </h1>
-
-            <p className="text-slate-700 text-sm sm:text-base mt-4 font-medium max-w-2xl mx-auto leading-relaxed">
-              Upload a photo and instantly dress your pet in Santa, Elf, or Reindeer outfits—perfect for adorable holiday cards, stickers, and family letters.
-            </p>
-          </div>
-
-          {/* Mount the primary Interactive Portrait Canvas & Editor Studio */}
-          <div className="mb-20">
-            <PortraitStudio />
-          </div>
+        {/* 2. Hero Section: headline + outfit choice on the left, upload & generate on the right */}
+        <section className="max-w-7xl mx-auto px-6 pt-12 pb-20 md:pt-16">
+          <PortraitStudio isDarkMode={isDarkMode} />
         </section>
 
         {/* 3. AI Christmas Pet Photo Templates comparison section */}
