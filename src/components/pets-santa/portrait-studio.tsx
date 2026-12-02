@@ -10,6 +10,21 @@ import { OUTFITS, BACKGROUNDS, PRESET_PETS } from './data';
 import { Outfit, BackgroundOption, PresetPet, StickerInstance } from './types';
 import { downloadImage } from '@/lib/download';
 
+// Big, numbered step heading so first-time visitors can follow 1-2-3-4.
+function StepHeading({ n, title, hint }: { n: number; title: string; hint?: string }) {
+  return (
+    <div className="mb-3 flex items-start gap-3 text-left">
+      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-red-600 text-base font-extrabold text-white shadow-sm">
+        {n}
+      </span>
+      <div>
+        <h3 className="text-lg font-bold leading-tight text-slate-900">{title}</h3>
+        {hint && <p className="mt-0.5 text-sm text-slate-600">{hint}</p>}
+      </div>
+    </div>
+  );
+}
+
 export default function PortraitStudio() {
   // Navigation & Core States
   const [selectedOutfit, setSelectedOutfit] = useState<Outfit>(OUTFITS[0]);
@@ -470,12 +485,7 @@ export default function PortraitStudio() {
         <div className="lg:col-span-5 border-r border-slate-100 p-6 flex flex-col justify-between bg-slate-50/20">
           <div>
             {/* Steps & Selector Nav */}
-            <div className="mb-6">
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-700 mb-2">
-                <Sparkles className="w-3 h-3" /> Step 1: Select Your Styling Outfit
-              </span>
-              <p className="text-slate-500 text-xs">Instantly fit festive Christmas wardrobes styled by AI.</p>
-            </div>
+            <StepHeading n={1} title="Choose an outfit" hint="Pick what your pet will wear." />
 
             {/* Outfits Grid: Matches screenshot exactly */}
             <div className="grid grid-cols-2 gap-3 mb-6">
@@ -506,7 +516,7 @@ export default function PortraitStudio() {
                     <span className="text-3xl mb-1.5 transform group-hover:scale-110 transition-transform">
                       {outfit.emoji}
                     </span>
-                    <span className="text-xs uppercase tracking-wider font-extrabold text-slate-950">
+                    <span className="text-sm uppercase tracking-wide font-extrabold text-slate-950">
                       {outfit.tagline}
                     </span>
                   </button>
@@ -516,9 +526,7 @@ export default function PortraitStudio() {
 
             {/* Background Style Select */}
             <div className="mb-6">
-              <label className="block text-xs font-bold text-slate-600 tracking-wide uppercase mb-2">
-                Step 2: Christmas Card Background
-              </label>
+              <StepHeading n={2} title="Choose a background" hint="Pick the scene behind your pet." />
               <div className="grid grid-cols-3 gap-2">
                 {BACKGROUNDS.map((bg) => {
                   const isSelected = selectedBackground.id === bg.id;
@@ -533,7 +541,7 @@ export default function PortraitStudio() {
                       }`}
                     >
                       <span className="text-lg">{bg.emoji}</span>
-                      <span className="text-[10px] mt-1 whitespace-nowrap overflow-hidden text-ellipsis w-full px-1">
+                      <span className="text-xs font-medium mt-1 leading-tight w-full px-1">
                         {bg.name}
                       </span>
                     </button>
@@ -544,19 +552,21 @@ export default function PortraitStudio() {
 
             {/* Pet Photo Source Selector */}
             <div className="mb-6 border-t border-slate-100 pt-5">
-              <label className="block text-xs font-bold text-slate-600 tracking-wide uppercase mb-3">
-                Step 3: Pick a Furry Model
-              </label>
+              <StepHeading
+                n={3}
+                title="Pick your pet"
+                hint="Try one of our sample pets, or upload a photo of your own."
+              />
               
               {/* Tabs */}
-              <div className="flex gap-2 mb-3 bg-slate-100 p-1 rounded-lg text-xs">
+              <div className="flex gap-2 mb-3 bg-slate-100 p-1 rounded-lg text-sm">
                 <button
                   onClick={() => setPetSource('preset')}
                   className={`flex-1 py-1.5 text-center font-semibold rounded-md transition-all ${
-                    petSource === 'preset' ? 'bg-white text-red-600 shadow-sm' : 'text-slate-500'
+                    petSource === 'preset' ? 'bg-white text-red-600 shadow-sm' : 'text-slate-700'
                   }`}
                 >
-                  Cute Presets (Try Instantly)
+                  Sample pets
                 </button>
                 <button
                   onClick={() => {
@@ -566,10 +576,10 @@ export default function PortraitStudio() {
                     }
                   }}
                   className={`flex-1 py-1.5 text-center font-semibold rounded-md transition-all ${
-                    petSource === 'upload' ? 'bg-white text-red-600 shadow-sm' : 'text-slate-500'
+                    petSource === 'upload' ? 'bg-white text-red-600 shadow-sm' : 'text-slate-700'
                   }`}
                 >
-                  Upload Your Own Pet 📷
+                  Upload a photo 📷
                 </button>
               </div>
 
@@ -598,7 +608,7 @@ export default function PortraitStudio() {
                           className="w-12 h-12 object-cover rounded-lg group-hover:scale-105 transition-transform"
                           referrerPolicy="no-referrer"
                         />
-                        <span className="text-[10px] font-bold mt-1 max-w-full truncate text-slate-700">
+                        <span className="text-xs font-bold mt-1 max-w-full truncate text-slate-800">
                           {pet.name}
                         </span>
                       </button>
@@ -613,7 +623,7 @@ export default function PortraitStudio() {
                       <RefreshCw className="w-5 h-5 text-red-500 animate-spin shrink-0" />
                       <div className="text-left">
                         <p className="text-xs font-bold text-slate-800">Uploading to cloud…</p>
-                        <p className="text-[10px] text-slate-500">Saving your pet photo to Vercel Blob</p>
+                        <p className="text-xs text-slate-600">Saving your pet photo…</p>
                       </div>
                     </div>
                   ) : uploadedImage ? (
@@ -627,7 +637,7 @@ export default function PortraitStudio() {
                         />
                         <div className="text-left">
                           <p className="text-xs font-bold text-emerald-900">Custom Pet Loaded</p>
-                          <p className="text-[10px] text-emerald-700">Stored safely in the cloud</p>
+                          <p className="text-xs text-emerald-800">Stored safely in the cloud</p>
                         </div>
                       </div>
                       <button
@@ -643,12 +653,12 @@ export default function PortraitStudio() {
                       className="w-full flex flex-col items-center justify-center py-4 border-2 border-dashed border-red-200 rounded-xl bg-red-50/20 hover:bg-red-50/40 text-red-600 transition-all text-center"
                     >
                       <UploadCloud className="w-6 h-6 mb-1 text-red-400" />
-                      <span className="text-xs font-bold text-red-800">Choose Image File</span>
-                      <span className="text-[9px] text-slate-400">JPG, PNG, WEBP or GIF · up to 4MB</span>
+                      <span className="text-sm font-bold text-red-800">Choose a photo</span>
+                      <span className="text-xs text-slate-600">JPG, PNG, WEBP or GIF · up to 4MB</span>
                     </button>
                   )}
                   {uploadError && (
-                    <p className="mt-2 text-[10px] font-semibold text-red-600">
+                    <p className="mt-2 text-sm font-semibold text-red-600">
                       ⚠️ {uploadError}
                     </p>
                   )}
@@ -666,6 +676,13 @@ export default function PortraitStudio() {
 
           {/* Action Trigger Foot */}
           <div className="mt-8 border-t border-slate-100 pt-5">
+            {!isGeneratedState && (
+              <StepHeading
+                n={4}
+                title="Create your portrait"
+                hint="Click the red button. It takes about a minute and uses 20 credits."
+              />
+            )}
             {!isGeneratedState ? (
               <button
                 onClick={() => void handleGenerateClick()}
@@ -704,8 +721,8 @@ export default function PortraitStudio() {
                 </button>
               </div>
             )}
-            <p className="text-center text-[10px] text-slate-400 mt-2.5">
-              💡 Drag, resize, and spin outfits on the right to fit your pet perfectly!
+            <p className="text-center text-sm text-slate-600 mt-3">
+              💡 Tip: use the sticker tools on the card to add, move and resize hats and decorations.
             </p>
           </div>
         </div>
