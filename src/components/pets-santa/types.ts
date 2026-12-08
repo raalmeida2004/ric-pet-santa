@@ -1,5 +1,5 @@
 /**
- * My Pets Santa Types Definitions
+ * Pet Pixie Studio Types Definitions
  */
 
 export interface Outfit {

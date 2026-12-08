@@ -2,7 +2,7 @@
 
 ## Reporting a Vulnerability
 
-The Pets Santa team and community take security seriously. We appreciate
+The Pet Pixie Studio team and community take security seriously. We appreciate
 your efforts to responsibly disclose your findings, and will make every
 effort to acknowledge your contribution.
 
@@ -87,4 +87,4 @@ If you deploy your own instance of this project, please keep in mind:
 
 ---
 
-Thank you for helping keep Pets Santa and its users safe. 🐾🔒
+Thank you for helping keep Pet Pixie Studio and its users safe. 🐾🔒

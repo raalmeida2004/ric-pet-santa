@@ -31,7 +31,7 @@ export default function SignUpPage() {
             Create Account
           </h1>
           <p className="mt-2 text-sm text-slate-700">
-            Join Pets Santa and start making festive pet portraits
+            Join Pet Pixie Studio and start making festive pet portraits
           </p>
         </div>
 

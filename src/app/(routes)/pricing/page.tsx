@@ -4,7 +4,7 @@ import PricingSection from '@/components/pets-santa/pricing-section';
 import BrandLogo from '@/components/pets-santa/brand-logo';
 
 export const metadata = {
-  title: 'Pricing - Pets Santa',
+  title: 'Pricing - Pet Pixie Studio',
 };
 
 export default function PricingPage() {

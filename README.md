@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🎅 Pets Santa — AI Pet Christmas Portrait Studio
+# 🎅 Pet Pixie Studio — AI Pet Christmas Portrait Studio
 
 **Turn your pet's photo into a magical Christmas portrait in seconds, powered by AI.**
 
@@ -35,7 +35,7 @@
 
 ## About
 
-**Pets Santa** is a full-stack AI portrait studio that lets pet owners upload a photo of their dog, cat, or any furry friend and instantly generate festive, high-quality Christmas portraits — Santa suits, elf costumes, cozy fireplaces, snowy forests, and more — using generative AI.
+**Pet Pixie Studio** is a full-stack AI portrait studio that lets pet owners upload a photo of their dog, cat, or any furry friend and instantly generate festive, high-quality Christmas portraits — Santa suits, elf costumes, cozy fireplaces, snowy forests, and more — using generative AI.
 
 The project is built end-to-end on the **Next.js App Router**, with real user authentication, a credit-based billing system backed by **Stripe**, persistent image storage via **Vercel Blob**, a **Supabase (PostgreSQL)** database managed through **Drizzle ORM**, and AI image generation powered by the **Kie.ai (Nano Banana Pro)** API.
 

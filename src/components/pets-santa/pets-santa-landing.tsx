@@ -296,7 +296,7 @@ export default function PetsSantaLanding() {
                   </p>
                 </div>
                 <div className="mt-4 pt-4 border-t border-slate-100/10 text-right">
-                  <span className="text-xs text-red-700 uppercase font-extrabold tracking-widest">Pets Santa Premium</span>
+                  <span className="text-xs text-red-700 uppercase font-extrabold tracking-widest">Pet Pixie Premium</span>
                 </div>
               </div>
             ))}
@@ -316,7 +316,7 @@ export default function PetsSantaLanding() {
                 Made for Pet Lovers, <br /> Built for the Holidays
               </h2>
               <p className="text-white text-sm sm:text-base leading-relaxed font-semibold max-w-xl">
-                Pets Santa helps you turn everyday pet snaps into festive high-fidelity holiday portraits you&apos;ll actually want to share. No complicated canvas tools, editing skills, or layout experience—just upload and generate.
+                Pet Pixie Studio helps you turn everyday pet snaps into festive high-fidelity holiday portraits you&apos;ll actually want to share. No complicated canvas tools, editing skills, or layout experience—just upload and generate.
               </p>
 
               {/* Checklist bullets */}
@@ -440,7 +440,7 @@ export default function PetsSantaLanding() {
               Frequently Asked Questions
             </h2>
             <p className="text-slate-700 text-xs sm:text-sm mt-2">
-              Common questions about Pets Santa holiday portraits.
+              Common questions about Pet Pixie Studio holiday portraits.
             </p>
           </div>
 
@@ -534,7 +534,7 @@ export default function PetsSantaLanding() {
               Make beautiful, customizable holiday portraits in seconds. Dress your furry friends in standard high-fidelity Christmas outfits using the power of interactive browser design.
             </p>
             <p className="text-xs font-mono">
-              © 2026 Pets Santa. All rights registered. Made with holiday love 🐾
+              © 2026 Pet Pixie Studio. All rights registered. Made with holiday love 🐾
             </p>
           </div>
 

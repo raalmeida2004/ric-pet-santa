@@ -1,6 +1,6 @@
-# Contributing to Pets Santa
+# Contributing to Pet Pixie Studio
 
-First off, thank you for considering contributing to **Pets Santa**! 🎅
+First off, thank you for considering contributing to **Pet Pixie Studio**! 🎅
 Contributions of all kinds are welcome — bug reports, new features,
 documentation improvements, design polish, and more.
 
@@ -96,7 +96,7 @@ vulnerabilities privately instead.
 We love new ideas! When suggesting a feature, please describe:
 
 - The problem it solves or the experience it improves
-- How it fits with the existing Pets Santa experience (outfits, backgrounds,
+- How it fits with the existing Pet Pixie Studio experience (outfits, backgrounds,
   billing, etc.)
 - Any relevant mockups, references, or examples
 
@@ -193,4 +193,4 @@ contribution:
 
 ---
 
-Thank you for helping make Pets Santa better! 🐾🎄
+Thank you for helping make Pet Pixie Studio better! 🐾🎄

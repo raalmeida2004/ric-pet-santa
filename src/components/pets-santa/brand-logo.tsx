@@ -47,7 +47,7 @@ export default function BrandLogo({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src="/pets-santa-logo.svg"
-        alt={showText ? "" : "Pets Santa"}
+        alt={showText ? "" : "Pet Pixie Studio"}
         aria-hidden={showText}
         className={cn(
           "shrink-0 select-none drop-shadow-sm transition-transform group-hover:rotate-12",
@@ -63,7 +63,7 @@ export default function BrandLogo({
               classes.title,
             )}
           >
-            Pets Santa
+            Pet Pixie Studio
           </span>
           {showSubtitle && (
             <span
@@ -72,7 +72,7 @@ export default function BrandLogo({
                 classes.subtitle,
               )}
             >
-              AI Portrait Studio
+              AI Pet Portraits
             </span>
           )}
         </span>

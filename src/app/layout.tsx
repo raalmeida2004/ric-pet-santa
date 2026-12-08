@@ -10,7 +10,7 @@ import {
 } from "next/font/google";
 import { cn } from "@/lib/utils";
 
-// Pets Santa typography (matches the original frontend project exactly)
+// Pet Pixie Studio typography (matches the original frontend project exactly)
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],
@@ -48,9 +48,9 @@ const geistMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Pets Santa - AI Christmas Portrait Generator",
+  title: "Pet Pixie Studio - AI Christmas Portrait Generator",
   description:
-    "Upload a photo and instantly dress your pet in Santa, Elf, or Reindeer outfits—perfect for adorable holiday cards, stickers, and family letters.",
+    "Upload a photo and instantly dress your pet in Santa, Elf, or Reindeer outfits—perfect for holiday cards and family letters.",
   icons: {
     icon: "/pets-santa-logo.svg",
     shortcut: "/pets-santa-logo.svg",

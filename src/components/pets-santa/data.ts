@@ -203,7 +203,7 @@ export const FAQS: FAQ[] = [
   {
     id: 'skill',
     question: 'Do I need professional design or editing skills?',
-    answer: 'Not at all! Our advanced interactive portrait studio does everything for you. Simply pick one of our adorable preset base pets or upload a photo of your own family pet, select an outfit, and adjust stickers manually to place them perfectly! You can download your finished card instantly.'
+    answer: 'Not at all! Pick an outfit, upload a photo of your pet, and press Generate. Our AI does the rest, and you can download your finished portrait with one click.'
   },
   {
     id: 'work-best',
@@ -212,18 +212,18 @@ export const FAQS: FAQ[] = [
   },
   {
     id: 'how-long',
-    question: 'How long does the AI formatting and customization take?',
-    answer: 'It is instant! Our dynamic interactive canvas loads your pet, fits outfits, and renders live card previews in milliseconds. Standard AI generation finishes within 10 to 15 seconds of processing.'
+    question: 'How long does it take to make a portrait?',
+    answer: 'Usually less than a minute. Keep the page open while the AI dresses up your pet, and your portrait appears as soon as it is ready.'
   },
   {
     id: 'multi',
     question: 'Can I generate multiple styles with the same pet photo?',
-    answer: 'Yes! You can instantly experiment with all six festive holiday outfits (Santa’s Suit, Elf Costume, Reindeer Hoodie, Cozy Sweater, Winter Wonderland, and Gift Box Surprise) and swap backgrounds to find your favorite.'
+    answer: 'Yes! You can instantly experiment with all six festive holiday outfits (Santa’s Suit, Elf Costume, Reindeer Hoodie, Cozy Sweater, Winter Wonderland, and Gift Box Surprise) and keep your favorite.'
   },
   {
     id: 'free',
-    question: 'Is Pets Santa free to customize and output?',
-    answer: 'Yes! Pets Santa offers free access to design, add text, adjust sticker outfits, and play around. You can download solid preview cards completely free, with options for ultra-high resolution printable cards.'
+    question: 'How much does it cost?',
+    answer: 'Creating an account is free. Each portrait uses 20 credits, and you can buy credits on our Pricing page. You are only charged credits when a portrait is created successfully.'
   },
   {
     id: 'safety',
