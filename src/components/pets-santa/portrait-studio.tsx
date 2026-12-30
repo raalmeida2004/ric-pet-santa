@@ -250,11 +250,11 @@ export default function PortraitStudio({ isDarkMode = false }: { isDarkMode?: bo
         <div className="mt-8">
           <StepHeading
             n={2}
-            title="Choose an outfit"
-            hint="Pick what your pet will wear."
+            title={selectedTheme.outfitTitle ?? 'Choose an outfit'}
+            hint={selectedTheme.outfitHint ?? 'Pick what your pet will wear.'}
             onDark={isDarkMode}
           />
-          <div className="grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className={`grid max-w-xl grid-cols-2 gap-3 ${outfitsFor(selectedTheme).length === 4 ? '' : 'sm:grid-cols-3'}`}>
             {outfitsFor(selectedTheme).map((outfit) => {
               const isSelected = selectedOutfit.id === outfit.id;
               return (
@@ -291,7 +291,7 @@ export default function PortraitStudio({ isDarkMode = false }: { isDarkMode?: bo
             hint="Pick where your pet will be."
             onDark={isDarkMode}
           />
-          <div className="grid max-w-xl grid-cols-2 gap-3 sm:grid-cols-3">
+          <div className={`grid max-w-xl grid-cols-2 gap-3 ${backgroundsFor(selectedTheme).length === 4 ? '' : 'sm:grid-cols-3'}`}>
             {backgroundsFor(selectedTheme).map((background) => {
               const isSelected = selectedBackground.id === background.id;
               return (

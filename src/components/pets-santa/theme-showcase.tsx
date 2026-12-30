@@ -4,7 +4,7 @@ import { Theme } from './types';
 // Everyday stand-in for the Christmas before/after pictures: one card per theme.
 export default function ThemeShowcase({ themes }: { themes: Theme[] }) {
   return (
-    <div className="mx-auto grid max-w-4xl grid-cols-2 gap-4 lg:grid-cols-4">
+    <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-5">
       {themes.map((theme) => (
         <div key={theme.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div

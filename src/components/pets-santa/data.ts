@@ -20,6 +20,17 @@ export const THEMES: Theme[] = [
     promptScene: 'scene with cinematic lighting, rich storybook details, and an adventurous atmosphere'
   },
   {
+    id: 'classic',
+    name: 'Classic',
+    emoji: '🖼️',
+    label: 'Classic',
+    promptPortrait: 'timeless, elegant',
+    promptScene: 'setting with soft, flattering light and a calm, dignified atmosphere',
+    promptFinish: 'High quality, detailed, professional pet portrait. Do not add any writing or signature.',
+    outfitTitle: 'Choose a style',
+    outfitHint: 'Your pet stays just as it is. No costume.'
+  },
+  {
     id: 'birthday',
     name: 'Birthday',
     emoji: '🎂',
@@ -212,6 +223,42 @@ export const OUTFITS: Outfit[] = [
     iconName: 'AstronautSuit',
     tagline: 'ASTRONAUT SUIT',
     promptAccent: 'wearing a detailed white astronaut suit with colorful mission patches and an open helmet collar'
+  },
+  {
+    id: 'knight',
+    themeId: 'storybook',
+    name: 'Knight Armor',
+    emoji: '🛡️',
+    iconName: 'KnightArmor',
+    tagline: 'KNIGHT ARMOR',
+    promptAccent: 'wearing a detailed suit of polished steel knight armor made to fit its body, with riveted shoulder plates, leg guards, and black leather straps, and with its head and paws uncovered'
+  },
+  {
+    id: 'oil-painting',
+    themeId: 'classic',
+    name: 'Framed Oil Painting',
+    emoji: '🖼️',
+    iconName: 'FramedOilPainting',
+    tagline: 'FRAMED OIL PAINTING',
+    promptAccent: 'Paint it as an old master oil painting with rich colors and visible brushstrokes, shown inside an ornate antique gold frame that fills the edges of the picture. Keep any collar or harness the pet is wearing'
+  },
+  {
+    id: 'watercolor',
+    themeId: 'classic',
+    name: 'Watercolor',
+    emoji: '🎨',
+    iconName: 'Watercolor',
+    tagline: 'WATERCOLOR',
+    promptAccent: 'Paint it as a delicate watercolor on white textured paper, with soft washes of color and loose edges. Keep any collar or harness the pet is wearing'
+  },
+  {
+    id: 'studio-photo',
+    themeId: 'classic',
+    name: 'Studio Photo',
+    emoji: '📷',
+    iconName: 'StudioPhoto',
+    tagline: 'STUDIO PHOTO',
+    promptAccent: 'Make it a realistic professional studio photograph with sharp focus on the eyes. Keep any collar or harness the pet is wearing'
   }
 ];
 
@@ -360,6 +407,42 @@ export const BACKGROUNDS: BackgroundOption[] = [
     style: 'linear-gradient(to right, #020617, #581c87)',
     colorClass: 'bg-slate-900 text-white',
     emoji: '🚀'
+  },
+  {
+    id: 'storybook-own-photo',
+    themeId: 'storybook',
+    name: 'My Own Photo',
+    style: 'linear-gradient(to right, #334155, #94a3b8)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🏠',
+    promptPlace: 'Keep the pose and the background exactly as they are in the reference image, and change only what the pet is wearing.'
+  },
+  {
+    id: 'velvet-cushion',
+    themeId: 'classic',
+    name: 'Red Velvet Cushion',
+    style: 'linear-gradient(to right, #1a2e05, #7f1d1d)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🛋️',
+    promptPlace: 'Seat the pet on a deep red velvet cushion in front of dark green and gold drapes, with soft, warm light.'
+  },
+  {
+    id: 'studio-backdrop',
+    themeId: 'classic',
+    name: 'Plain Studio Backdrop',
+    style: 'linear-gradient(to right, #57534e, #d6d3d1)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🎞️',
+    promptPlace: 'Place the pet in front of a plain, softly lit studio backdrop in a warm neutral color.'
+  },
+  {
+    id: 'classic-own-photo',
+    themeId: 'classic',
+    name: 'My Own Photo',
+    style: 'linear-gradient(to right, #334155, #94a3b8)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🏠',
+    promptPlace: 'Keep the pose and the background from the reference image.'
   }
 ];
 

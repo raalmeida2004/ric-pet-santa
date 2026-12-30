@@ -2,7 +2,7 @@
  * Costume My Pet Types Definitions
  */
 
-export type ThemeId = 'christmas' | 'valentine' | 'birthday' | 'halloween' | 'storybook';
+export type ThemeId = 'christmas' | 'valentine' | 'birthday' | 'halloween' | 'storybook' | 'classic';
 
 // An occasion. Each outfit and background belongs to one theme through themeId.
 export interface Theme {
@@ -12,6 +12,9 @@ export interface Theme {
   label: string; // Used in "Create a ... Portrait"
   promptPortrait: string; // Completes "Create a ... portrait of the pet"
   promptScene: string; // Completes "Place the pet in a <background name> ..."
+  promptFinish?: string; // Replaces the last line of the prompt, which asks for a photograph
+  outfitTitle?: string; // Replaces "Choose an outfit"
+  outfitHint?: string; // Replaces "Pick what your pet will wear."
 }
 
 export interface Outfit {
@@ -30,6 +33,7 @@ export interface BackgroundOption {
   name: string;
   style: string;
   colorClass: string;
+  promptPlace?: string; // Replaces the whole "Place the pet in a ..." sentence
   emoji: string;
 }
 

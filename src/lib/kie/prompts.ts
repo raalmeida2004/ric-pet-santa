@@ -17,8 +17,10 @@ export function buildPortraitPrompt(
   return [
     `Create a ${theme.promptPortrait} portrait of the pet in the reference image.`,
     outfit.promptAccent + ".",
-    `Place the pet in a ${background.name} ${theme.promptScene}.`,
+    background.promptPlace ??
+      `Place the pet in a ${background.name} ${theme.promptScene}.`,
     "Preserve the pet's facial features, fur texture, and expression.",
-    "High quality, detailed, professional pet portrait photography.",
+    theme.promptFinish ??
+      "High quality, detailed, professional pet portrait photography.",
   ].join(" ");
 }
