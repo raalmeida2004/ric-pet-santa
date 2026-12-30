@@ -146,6 +146,23 @@ export default function SalesReportView({ report }: { report: SalesReport }) {
         ) : (
           <p className={empty}>No reviews yet.</p>
         )}
+
+        <h2 className="mt-10 text-xl font-bold text-slate-900">New theme email list</h2>
+        {report.newsEmails === null ? (
+          <p className={empty}>The list can&apos;t be read. Add the theme_news_signup table to the database first.</p>
+        ) : report.newsEmails.length ? (
+          <>
+            <p className="mt-1 text-base text-slate-700">
+              {report.newsEmails.length} signed up. Only email them about new themes, and never put everyone&apos;s
+              address in the To line.
+            </p>
+            <p className={`${empty} max-h-64 overflow-y-auto whitespace-pre-line break-all`}>
+              {report.newsEmails.join('\n')}
+            </p>
+          </>
+        ) : (
+          <p className={empty}>Nobody has signed up yet.</p>
+        )}
       </div>
     </main>
   );

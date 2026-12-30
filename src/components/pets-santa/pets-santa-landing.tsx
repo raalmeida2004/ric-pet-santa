@@ -13,6 +13,7 @@ import PricingSection from './pricing-section';
 import { useSession, signOut } from '@/lib/auth/client';
 import BrandLogo from './brand-logo';
 import ThemeShowcase from './theme-showcase';
+import ThemeNewsForm from './theme-news-form';
 import { ThemeCopyProvider, useSeason } from './season-provider';
 import { SITE_COPY } from './site-copy';
 import { ThemeId } from './types';
@@ -439,6 +440,8 @@ export default function PetsSantaLanding() {
             })}
           </div>
         </section>
+
+        <ThemeNewsForm />
 
         {/* 8. Bottom CTA Banner (Dark navy background) */}
         <section className="bg-slate-950 text-white rounded-none py-20 px-6 text-center relative overflow-hidden border-t border-slate-800">

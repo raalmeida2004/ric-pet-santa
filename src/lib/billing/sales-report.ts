@@ -4,6 +4,7 @@ import { user } from "@/db/schema/auth";
 import { creditTransaction, payment } from "@/db/schema/billing";
 import { generationTask } from "@/db/schema/generation";
 import { review } from "@/db/schema/review";
+import { themeNewsSignup } from "@/db/schema/theme-news";
 import { OWNER_ROLE } from "@/lib/auth/owner";
 import { lookName } from "./usage";
 
@@ -17,7 +18,7 @@ export async function getSalesReport(now: Date = new Date()) {
   const since = new Date(now.getTime() - DAYS * 24 * 60 * 60 * 1000);
   const recentSale = sql`${payment.createdAt} >= ${since.toISOString()}::timestamp`;
 
-  const [totals, [buyers], [tests], [customers], latest, usage, reviews] = await Promise.all([
+  const [totals, [buyers], [tests], [customers], latest, usage, reviews, newsEmails] = await Promise.all([
     db
       .select({
         currency: payment.currency,
@@ -82,6 +83,13 @@ export async function getSalesReport(now: Date = new Date()) {
       .from(review)
       .orderBy(desc(review.updatedAt))
       .limit(50),
+    // null means the list can't be read, usually because its table isn't added yet.
+    db
+      .select({ email: themeNewsSignup.email })
+      .from(themeNewsSignup)
+      .orderBy(desc(themeNewsSignup.createdAt))
+      .then((rows) => rows.map((row) => row.email))
+      .catch(() => null),
   ]);
 
   const looks = new Map<string, { name: string; portraits: number; byBuyers: number }>();
@@ -110,6 +118,7 @@ export async function getSalesReport(now: Date = new Date()) {
     ),
     ownerPortraits,
     reviews,
+    newsEmails,
   };
 }
 
