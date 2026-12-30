@@ -1,4 +1,4 @@
-import { Theme, Outfit, BackgroundOption, PresetPet, Feature, Testimonial, FAQ } from './types';
+import { Theme, Outfit, BackgroundOption, PresetPet, Feature, FAQ } from './types';
 
 // The occasions a portrait can be made for. To add one: add its id to ThemeId in
 // types.ts, a row here, then outfits and backgrounds below that use its themeId.
@@ -512,8 +512,8 @@ export const FEATURES: Feature[] = [
   },
   {
     id: 'downloads',
-    title: 'High-Quality Downloads',
-    description: 'Get pixel-perfect results in pristine resolutions ready for print greeting cards or social sharing.',
+    title: 'Easy Downloads',
+    description: 'Save your finished portrait with one click. Pictures are about 1,000 pixels wide, a good size for sharing online.',
     icon: 'Download'
   },
   {
@@ -530,37 +530,9 @@ export const FEATURES: Feature[] = [
   },
   {
     id: 'private',
-    title: 'Private by Default',
-    description: 'We respect your family privacy. Uploaded pet photos are processed securely and deleted automatically.',
+    title: 'Clear About Your Photos',
+    description: 'We use your photo to make your portraits and keep it in our online storage. The questions below explain how.',
     icon: 'ShieldCheck'
-  }
-];
-
-// Testimonials matching high rating and screenshot representation
-export const TESTIMONIALS: Testimonial[] = [
-  {
-    id: 'emma',
-    rating: 5,
-    quote: '"My cat looks incredible in the elf outfit—instant warmth and amazing holiday vibes. Best card ever!"',
-    author: 'Emma',
-    role: 'CAT LOVER',
-    avatarUrl: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=150&auto=format&fit=crop'
-  },
-  {
-    id: 'lucas',
-    rating: 5,
-    quote: '"We made Christmas portraits for our golden retriever dog and bunny rabbit. Super fun, fast, and easy to adjust."',
-    author: 'Lucas',
-    role: 'DOG DAD',
-    avatarUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=150&auto=format&fit=crop'
-  },
-  {
-    id: 'nina',
-    rating: 5,
-    quote: '"Perfect for our local pet shop\'s holiday newsletter promos—our customers and pet parents absolutely loved it!"',
-    author: 'Nina',
-    role: 'SHOP OWNER',
-    avatarUrl: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=150&auto=format&fit=crop'
   }
 ];
 
@@ -579,7 +551,7 @@ export const FAQS: FAQ[] = [
   {
     id: 'how-long',
     question: 'How long does it take to make a portrait?',
-    answer: 'Usually less than a minute. Keep the page open while the AI dresses up your pet, and your portrait appears as soon as it is ready.'
+    answer: 'Usually about a minute. Keep the page open while the AI dresses up your pet, and your portrait appears as soon as it is ready.'
   },
   {
     id: 'multi',
@@ -593,7 +565,7 @@ export const FAQS: FAQ[] = [
   },
   {
     id: 'safety',
-    question: 'Do you store or sell my pet\'s private photos?',
-    answer: 'Absolutely not. Your privacy is our highest priority. Uploaded images are only processed locally inside your high-performance browser sandbox or generated securely, and are never shared or stored long term without your explicit permission.'
+    question: 'What happens to my pet\'s photos?',
+    answer: 'Your photo is saved in our online storage and sent to an outside AI service that makes the portrait. We keep your photos and portraits, and they are not deleted automatically. Each picture has a long web address that is hard to guess, but anyone who has that address can open it. We do not sell your photos.'
   }
 ];

@@ -3,12 +3,11 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { 
-  Sparkles, ChevronDown, Star, 
+  Sparkles, ChevronDown, 
   Download, Palette, Zap, ShieldCheck, Moon, Sun, CreditCard, ImageIcon
 } from 'lucide-react';
-import { themesFor, FEATURES, TESTIMONIALS, FAQS } from './data';
+import { themesFor, FEATURES, FAQS } from './data';
 import PortraitStudio from './portrait-studio';
-import BeforeAfterSlider from './before-after-slider';
 import LoginModal from './login-modal';
 import PricingSection from './pricing-section';
 import { useSession, signOut } from '@/lib/auth/client';
@@ -45,6 +44,11 @@ export default function PetsSantaLanding() {
 
   const toggleFaq = (id: string) => {
     setOpenFaqId(prev => (prev === id ? null : id));
+  };
+
+  const showPhotoAnswer = () => {
+    setOpenFaqId('safety');
+    document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' });
   };
 
   const scrollToCreator = () => {
@@ -243,7 +247,7 @@ export default function PetsSantaLanding() {
           <PortraitStudio isDarkMode={isDarkMode} />
         </section>
 
-        {/* 3. Showcase: before/after pictures at Christmas, theme cards the rest of the year */}
+        {/* 3. Showcase: one card per theme */}
         <section className={`py-16 border-y ${
           isDarkMode ? 'bg-slate-900/40 border-slate-900' : 'bg-slate-50 border-slate-100'
         }`}>
@@ -257,9 +261,8 @@ export default function PetsSantaLanding() {
               {copy.showcaseText}
             </p>
 
-            {/* Before-and-After Comparisons drag slider */}
             <div className="mt-8">
-              {isChristmas ? <BeforeAfterSlider /> : <ThemeShowcase themes={themesFor(isChristmas)} />}
+              <ThemeShowcase themes={themesFor(isChristmas)} />
             </div>
           </div>
         </section>
@@ -298,9 +301,6 @@ export default function PetsSantaLanding() {
                     {feat.description}
                   </p>
                 </div>
-                <div className="mt-4 pt-4 border-t border-slate-100/10 text-right">
-                  <span className="text-xs text-red-700 uppercase font-extrabold tracking-widest">Costume My Pet Premium</span>
-                </div>
               </div>
             ))}
           </div>
@@ -327,7 +327,7 @@ export default function PetsSantaLanding() {
                 {[
                   copy.promoBullet,
                   "Great for sharing on social posts, family groups, and newsletters",
-                  "Works seamlessly for dogs, cats, bunnies, birds, and other animals"
+                  "Made for dogs, cats, and other pets"
                 ].map((item, idx) => (
                   <div key={idx} className="flex items-center gap-3">
                     <span className="h-6 w-6 rounded-full bg-white flex items-center justify-center text-red-600 font-extrabold text-xs shadow-sm">
@@ -362,12 +362,12 @@ export default function PetsSantaLanding() {
                   </div>
                 )}
 
-                {/* Overlaid Badge - Matches "Instant Magic" capsule in bottom left of dog portrait */}
+                {/* Overlaid Badge - small capsule in bottom left of dog portrait */}
                 <div className="absolute bottom-4 left-4 bg-white text-slate-800 p-3 rounded-2xl shadow-xl flex items-center gap-2.5 max-w-[200px] border border-slate-100">
                   <div className="text-xl">🎁</div>
                   <div className="text-left">
-                    <h5 className="text-xs font-extrabold text-slate-900 leading-none">Instant Magic</h5>
-                    <p className="text-xs text-slate-600 mt-0.5 leading-none font-bold">Perfect gift for owners</p>
+                    <h5 className="text-xs font-extrabold text-slate-900 leading-none">Fun Gift Idea</h5>
+                    <p className="text-xs text-slate-600 mt-0.5 leading-none font-bold">For pet lovers</p>
                   </div>
                 </div>
               </div>
@@ -376,77 +376,13 @@ export default function PetsSantaLanding() {
           </div>
         </section>
 
-        {/* 6. What Pet Owners Are Saying. The quotes are about Christmas, so they show only in season. */}
-        {isChristmas && (
-        <section className={`py-20 text-center ${
-          isDarkMode ? 'bg-slate-900/30' : 'bg-slate-50/30'
-        }`}>
-          <div className="max-w-7xl mx-auto px-6">
-            <div className="mb-12">
-              <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${
-                isDarkMode ? 'text-white' : 'text-slate-900'
-              }`}>
-                What Pet Owners Are Saying
-              </h2>
-              <p className="text-slate-700 text-xs sm:text-sm mt-2">
-                Adorable reviews from pet parents who decorated their holidays with our AI portraits.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {TESTIMONIALS.map((t) => (
-                <div 
-                  key={t.id} 
-                  className={`p-6 rounded-2xl border text-left flex flex-col justify-between hover:translate-y-[-4px] transition-all ${
-                    isDarkMode 
-                      ? 'border-slate-800 bg-slate-900/60' 
-                      : 'border-slate-100 bg-white shadow-sm'
-                  }`}
-                >
-                  <div>
-                    {/* Stars bar */}
-                    <div className="flex items-center gap-0.5 text-yellow-500 mb-3.5">
-                      {[...Array(t.rating)].map((_, i) => (
-                        <Star key={i} className="w-4 h-4 fill-current" />
-                      ))}
-                    </div>
-                    {/* Quote text */}
-                    <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic font-medium">
-                      {t.quote}
-                    </p>
-                  </div>
-
-                  {/* Profile info block */}
-                  <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-4">
-                    <img 
-                      src={t.avatarUrl} 
-                      alt={t.author} 
-                      className="w-10 h-10 rounded-full object-cover border border-slate-200" 
-                      referrerPolicy="no-referrer"
-                    />
-                    <div className="text-left">
-                      <h5 className={`text-xs font-extrabold ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-                        {t.author}
-                      </h5>
-                      <p className="text-xs text-red-700 uppercase font-extrabold tracking-widest">
-                        {t.role}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
-        )}
-
         {/* Brand Pricing Plans Section - Directly Embedded */}
         <div className={`border-t ${isDarkMode ? 'border-slate-900 bg-slate-950/20' : 'border-slate-150 bg-slate-50/20'}`}>
           <PricingSection isDarkMode={isDarkMode} />
         </div>
 
         {/* 7. Frequently Asked Questions (FAQ Accordions) */}
-        <section className="max-w-4xl mx-auto px-6 py-20 text-center">
+        <section id="faq" className="max-w-4xl mx-auto px-6 py-20 text-center scroll-mt-16">
           <div className="mb-12">
             <h2 className={`text-2xl sm:text-3xl font-bold tracking-tight ${
               isDarkMode ? 'text-white' : 'text-slate-900'
@@ -528,7 +464,7 @@ export default function PetsSantaLanding() {
             </div>
             
             <p className="text-xs text-slate-300 font-bold tracking-wide">
-              🔒 No credit card or registration required to try.
+              Creating an account is free. Portraits use credits.
             </p>
           </div>
         </section>
@@ -548,7 +484,7 @@ export default function PetsSantaLanding() {
               {copy.footerText}
             </p>
             <p className="text-xs font-mono">
-              © 2026 Costume My Pet. All rights registered. {copy.footerLove}
+              © 2026 Costume My Pet. All rights reserved. {copy.footerLove}
             </p>
           </div>
 
@@ -576,26 +512,16 @@ export default function PetsSantaLanding() {
             </ul>
           </div>
 
-          {/* Legal Links */}
+          {/* Photo handling. Add real privacy policy and terms pages here before launch. */}
           <div className="md:col-span-3 space-y-2 text-left">
             <h5 className={`font-extrabold text-xs uppercase tracking-widest ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-              Legal Policies
+              Your Photos
             </h5>
             <ul className="space-y-1.5 font-bold">
               <li>
-                <a href="#privacy" onClick={(e) => { e.preventDefault(); alert('Privacy Policy is fully protected under local sandbox standards.'); }} className="hover:text-red-600">
-                  Privacy Policy
-                </a>
-              </li>
-              <li>
-                <a href="#terms" onClick={(e) => { e.preventDefault(); alert('Terms of Service are active for all sandboxed users.'); }} className="hover:text-red-600">
-                  Terms of Service
-                </a>
-              </li>
-              <li>
-                <a href="#cookies" onClick={(e) => { e.preventDefault(); alert('We respect cookie rules and strictly limit storage.'); }} className="hover:text-red-600">
-                  Cookie Preferences
-                </a>
+                <button onClick={showPhotoAnswer} className="hover:text-red-600">
+                  How we handle your photos
+                </button>
               </li>
             </ul>
           </div>

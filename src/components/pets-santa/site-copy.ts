@@ -3,7 +3,7 @@
 const christmas = {
   metaTitle: 'Costume My Pet - AI Christmas Portrait Generator',
   metaDescription:
-    'Upload a photo and instantly dress your pet in Santa, Elf, or Reindeer outfits—perfect for holiday cards and family letters.',
+    'Upload a photo and dress your pet in Santa, Elf, or Reindeer outfits—perfect for holiday cards and family letters.',
   logo: '/pets-santa-logo.svg',
   authOrnaments: ['❄️', '🎄'],
   signInLine: 'Sign in to continue creating festive pet portraits',
@@ -12,24 +12,24 @@ const christmas = {
   showcaseText:
     'Upload a photo of your pet and let AI turn it into a festive holiday portrait. Dress your pet in Santa, Elf, or Reindeer outfits, add cozy winter scenes, Christmas trees, lights, and gifts—no manual photoshop editing needed.',
   featuresLine:
-    'Everything you need to create festive pet portraits in seconds. Our AI handles the lighting, shadows, and composition.',
+    'Everything you need to create festive pet portraits. Our AI handles the lighting, shadows, and composition.',
   promoTitle: 'Built for the Holidays',
   promoText:
-    "Costume My Pet helps you turn everyday pet snaps into festive high-fidelity holiday portraits you'll actually want to share. No complicated canvas tools, editing skills, or layout experience—just upload and generate.",
-  promoBullet: 'Perfect for holiday greetings, card prints, and gifts',
+    "Costume My Pet helps you turn everyday pet snaps into festive holiday portraits you'll actually want to share. No complicated canvas tools, editing skills, or layout experience—just upload and generate.",
+  promoBullet: 'Perfect for holiday greetings and gifts',
   promoOrnaments: '🎄❄️',
   faqLine: 'Common questions about Costume My Pet holiday portraits.',
   ctaPortrait: 'Christmas Portrait',
   ctaText:
-    'Upload a photo of your cozy puppy, fluffy cat, or cute pet companion and generate your first festive card look in seconds.',
+    'Upload a photo of your cozy puppy, fluffy cat, or cute pet companion and generate your first festive look.',
   ctaOrnaments: ['❄️', '🔔'],
   footerText:
-    'Make beautiful, customizable holiday portraits in seconds. Dress your furry friends in high-fidelity Christmas outfits.',
+    'Make beautiful, customizable holiday portraits. Dress your furry friends in Christmas outfits.',
   footerLove: 'Made with holiday love 🐾',
-  pricingBadge: '🎁 Holiday Special: 2026 Season',
+  pricingBadge: '🎁 One simple pack',
   pricingTitle: "Bring Christmas Joy to Your Pet's Photo",
   pricingText:
-    'One simple pack. Top up your credits and generate festive portraits whenever inspiration strikes—no recurring subscriptions.',
+    'Top up your credits and generate festive portraits whenever inspiration strikes—no recurring subscriptions.',
   packName: 'Holiday Pack',
   packCredits: '200 Holiday Credits',
 };

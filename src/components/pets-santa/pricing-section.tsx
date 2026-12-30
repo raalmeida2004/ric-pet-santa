@@ -64,9 +64,9 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
             ? 'bg-gradient-to-b from-red-950/30 to-red-950/10 border-2 border-red-500 shadow-2xl shadow-red-950/30'
             : 'bg-white border-2 border-red-500 shadow-2xl shadow-red-100'
         }`}>
-          {/* Best value Badge wrapper */}
+          {/* Badge */}
           <span className="absolute -top-4 left-1/2 -translate-x-1/2 bg-red-600 text-white text-xs font-extrabold uppercase tracking-widest px-6 py-1.5 rounded-full shadow-lg">
-            BEST VALUE
+            10 PORTRAITS
           </span>
 
           <div>
@@ -89,9 +89,8 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
             <ul className="space-y-4 my-8 text-sm">
               {[
                 copy.packCredits,
-                'High-quality downloads',
+                'Download every portrait',
                 'All themes, outfits and backgrounds',
-                'Priority generation',
                 'No expiration',
               ].map((feature) => (
                 <li key={feature} className="flex items-center gap-3">

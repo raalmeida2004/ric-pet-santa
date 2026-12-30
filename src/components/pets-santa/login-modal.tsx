@@ -79,8 +79,8 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
             Log in to save and download
           </h3>
           <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-slate-700">
-            Sign in to keep your creations and unlock premium quality for your
-            pet portraits.
+            Sign in to upload photos, make pet portraits, and keep your
+            creations.
           </p>
         </div>
 
@@ -127,8 +127,7 @@ export default function LoginModal({ isOpen, onClose }: LoginModalProps) {
 
         {/* Footer */}
         <p className="mx-auto mt-7 max-w-xs text-center text-xs font-semibold uppercase leading-relaxed tracking-wider text-slate-600">
-          Powered by Better Auth. By continuing, you agree to our Terms of
-          Service and Privacy Policy.
+          Powered by Better Auth
         </p>
       </div>
     </div>

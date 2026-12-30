@@ -1,10 +1,10 @@
 import { BACKGROUNDS, OUTFITS } from './data';
 import { Theme } from './types';
 
-// Everyday stand-in for the Christmas before/after pictures: one card per theme.
+// One card per theme. Swap in real portraits made with this app once there are some.
 export default function ThemeShowcase({ themes }: { themes: Theme[] }) {
   return (
-    <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 lg:grid-cols-5">
+    <div className={`mx-auto grid max-w-5xl grid-cols-2 gap-4 ${themes.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-3'}`}>
       {themes.map((theme) => (
         <div key={theme.id} className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
           <div

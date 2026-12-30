@@ -58,15 +58,6 @@ export interface StickerInstance {
   fontSize?: number; // Base font size
 }
 
-export interface Testimonial {
-  id: string;
-  rating: number;
-  quote: string;
-  author: string;
-  role: string;
-  avatarUrl: string;
-}
-
 export interface Feature {
   id: string;
   title: string;

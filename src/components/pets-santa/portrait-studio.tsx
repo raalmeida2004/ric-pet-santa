@@ -488,7 +488,7 @@ export default function PortraitStudio({ isDarkMode = false }: { isDarkMode?: bo
                 </p>
               )}
               <p className="mt-3 text-center text-xs font-semibold uppercase tracking-wide text-slate-600">
-                🔒 Your photos are private
+                See the FAQ for how we handle your photos
               </p>
             </div>
           </div>
