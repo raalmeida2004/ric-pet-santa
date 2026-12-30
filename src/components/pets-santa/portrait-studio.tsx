@@ -342,7 +342,7 @@ export default function PortraitStudio({ isDarkMode = false }: { isDarkMode?: bo
               <button
                 type="button"
                 onClick={() =>
-                  void downloadImage(generatedImageUrl, `Pet_Pixie_Portrait_${generatedOutfit.id}.png`)
+                  void downloadImage(generatedImageUrl, `Costume_My_Pet_Portrait_${generatedOutfit.id}.png`)
                 }
                 className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-3 text-sm font-bold uppercase text-white shadow-md transition hover:bg-emerald-700"
               >

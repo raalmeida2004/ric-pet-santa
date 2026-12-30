@@ -51,7 +51,7 @@ export default function BrandLogo({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={copy.logo}
-        alt={showText ? "" : "Pet Pixie Studio"}
+        alt={showText ? "" : "Costume My Pet"}
         aria-hidden={showText}
         className={cn(
           "shrink-0 select-none drop-shadow-sm transition-transform group-hover:rotate-12",
@@ -67,7 +67,7 @@ export default function BrandLogo({
               classes.title,
             )}
           >
-            Pet Pixie Studio
+            Costume My Pet
           </span>
           {showSubtitle && (
             <span

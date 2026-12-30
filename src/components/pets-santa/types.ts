@@ -1,5 +1,5 @@
 /**
- * Pet Pixie Studio Types Definitions
+ * Costume My Pet Types Definitions
  */
 
 export type ThemeId = 'christmas' | 'valentine' | 'birthday' | 'halloween' | 'storybook';

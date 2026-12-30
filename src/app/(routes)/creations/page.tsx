@@ -241,7 +241,7 @@ export default function CreationsPage() {
                       onClick={() =>
                         void downloadImage(
                           task.generatedImageUrl!,
-                          `Pet_Pixie_Portrait_${task.outfitId ?? 'pet'}.png`,
+                          `Costume_My_Pet_Portrait_${task.outfitId ?? 'pet'}.png`,
                         )
                       }
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700"

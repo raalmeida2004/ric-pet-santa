@@ -299,7 +299,7 @@ export default function PetsSantaLanding() {
                   </p>
                 </div>
                 <div className="mt-4 pt-4 border-t border-slate-100/10 text-right">
-                  <span className="text-xs text-red-700 uppercase font-extrabold tracking-widest">Pet Pixie Premium</span>
+                  <span className="text-xs text-red-700 uppercase font-extrabold tracking-widest">Costume My Pet Premium</span>
                 </div>
               </div>
             ))}
@@ -548,7 +548,7 @@ export default function PetsSantaLanding() {
               {copy.footerText}
             </p>
             <p className="text-xs font-mono">
-              © 2026 Pet Pixie Studio. All rights registered. {copy.footerLove}
+              © 2026 Costume My Pet. All rights registered. {copy.footerLove}
             </p>
           </div>
 

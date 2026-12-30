@@ -13,7 +13,7 @@ import { isChristmasSeason } from "@/lib/season";
 import { SeasonProvider } from "@/components/pets-santa/season-provider";
 import { SITE_COPY } from "@/components/pets-santa/site-copy";
 
-// Pet Pixie Studio typography (matches the original frontend project exactly)
+// Costume My Pet typography (matches the original frontend project exactly)
 const plusJakartaSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["300", "400", "500", "600", "700", "800"],

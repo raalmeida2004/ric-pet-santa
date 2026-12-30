@@ -1,13 +1,13 @@
 // Wording that changes with the season: "christmas" shows during the dates in
 // src/lib/season.ts and "everyday" shows the rest of the year.
 const christmas = {
-  metaTitle: 'Pet Pixie Studio - AI Christmas Portrait Generator',
+  metaTitle: 'Costume My Pet - AI Christmas Portrait Generator',
   metaDescription:
     'Upload a photo and instantly dress your pet in Santa, Elf, or Reindeer outfits—perfect for holiday cards and family letters.',
   logo: '/pets-santa-logo.svg',
   authOrnaments: ['❄️', '🎄'],
   signInLine: 'Sign in to continue creating festive pet portraits',
-  signUpLine: 'Join Pet Pixie Studio and start making festive pet portraits',
+  signUpLine: 'Join Costume My Pet and start making festive pet portraits',
   showcaseTitle: 'AI Christmas Pet Photo Templates',
   showcaseText:
     'Upload a photo of your pet and let AI turn it into a festive holiday portrait. Dress your pet in Santa, Elf, or Reindeer outfits, add cozy winter scenes, Christmas trees, lights, and gifts—no manual photoshop editing needed.',
@@ -15,10 +15,10 @@ const christmas = {
     'Everything you need to create festive pet portraits in seconds. Our AI handles the lighting, shadows, and composition.',
   promoTitle: 'Built for the Holidays',
   promoText:
-    "Pet Pixie Studio helps you turn everyday pet snaps into festive high-fidelity holiday portraits you'll actually want to share. No complicated canvas tools, editing skills, or layout experience—just upload and generate.",
+    "Costume My Pet helps you turn everyday pet snaps into festive high-fidelity holiday portraits you'll actually want to share. No complicated canvas tools, editing skills, or layout experience—just upload and generate.",
   promoBullet: 'Perfect for holiday greetings, card prints, and gifts',
   promoOrnaments: '🎄❄️',
-  faqLine: 'Common questions about Pet Pixie Studio holiday portraits.',
+  faqLine: 'Common questions about Costume My Pet holiday portraits.',
   ctaPortrait: 'Christmas Portrait',
   ctaText:
     'Upload a photo of your cozy puppy, fluffy cat, or cute pet companion and generate your first festive card look in seconds.',
@@ -35,13 +35,13 @@ const christmas = {
 };
 
 const everyday: typeof christmas = {
-  metaTitle: 'Pet Pixie Studio - AI Pet Portrait Generator',
+  metaTitle: 'Costume My Pet - AI Pet Portrait Generator',
   metaDescription:
     'Upload a photo and dress your pet up for a birthday, Valentine’s Day, Halloween, or a storybook adventure.',
-  logo: '/pet-pixie-logo.svg',
+  logo: '/costume-my-pet-logo.svg',
   authOrnaments: ['✨', '🐾'],
   signInLine: 'Sign in to continue creating pet portraits',
-  signUpLine: 'Join Pet Pixie Studio and start making pet portraits',
+  signUpLine: 'Join Costume My Pet and start making pet portraits',
   showcaseTitle: 'A Look for Every Occasion',
   showcaseText:
     'Upload a photo of your pet, pick a theme, and let AI do the dressing up. No photo editing needed.',
@@ -49,10 +49,10 @@ const everyday: typeof christmas = {
     'Everything you need to create pet portraits. Our AI handles the lighting, shadows, and composition.',
   promoTitle: 'Built for Every Occasion',
   promoText:
-    "Pet Pixie Studio helps you turn everyday pet snaps into portraits you'll actually want to share. No complicated canvas tools, editing skills, or layout experience—just upload and generate.",
+    "Costume My Pet helps you turn everyday pet snaps into portraits you'll actually want to share. No complicated canvas tools, editing skills, or layout experience—just upload and generate.",
   promoBullet: 'Perfect for birthdays, greeting cards, and gifts',
   promoOrnaments: '✨🐾',
-  faqLine: 'Common questions about Pet Pixie Studio portraits.',
+  faqLine: 'Common questions about Costume My Pet portraits.',
   ctaPortrait: 'Next Portrait',
   ctaText:
     'Upload a photo of your puppy, cat, or other pet companion and generate your first look.',
@@ -64,7 +64,7 @@ const everyday: typeof christmas = {
   pricingTitle: "Bring Some Magic to Your Pet's Photo",
   pricingText:
     'Top up your credits and generate portraits whenever inspiration strikes—no recurring subscriptions.',
-  packName: 'Pixie Pack',
+  packName: 'Portrait Pack',
   packCredits: '200 Credits',
 };
 

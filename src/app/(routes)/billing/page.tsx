@@ -84,7 +84,7 @@ function RedeemGiftCode({ onRedeemed }: { onRedeemed: () => void }) {
             // Hide an old error as soon as the user starts typing a new code.
             if (message && !message.ok) setMessage(null);
           }}
-          placeholder="Enter your code, e.g. PIXIE100"
+          placeholder="Enter your code, e.g. COSTUME100"
           aria-label="Gift code"
           autoComplete="off"
           className="flex-1 rounded-full border border-slate-200 px-5 py-2.5 text-sm uppercase tracking-wider focus:outline-none focus:ring-2 focus:ring-red-200"
