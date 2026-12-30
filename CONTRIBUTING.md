@@ -63,7 +63,7 @@ By participating in this project, you agree to abide by our
    events to your local server:
 
    ```bash
-   stripe listen --forward-to localhost:3000/api/webhook
+   stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded --forward-to localhost:3000/api/webhook
    ```
 
 ## How to Contribute

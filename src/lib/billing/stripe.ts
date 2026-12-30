@@ -1,11 +1,34 @@
 import Stripe from "stripe";
 
-if (!process.env.STRIPE_SECRET_KEY) {
-  // Surfaced at runtime on the server only; helps catch a missing env var early.
-  console.warn("[stripe] STRIPE_SECRET_KEY is not set.");
-}
+let client: Stripe | undefined;
 
-export const stripe = new Stripe(process.env.STRIPE_SECRET_KEY ?? "", {
-  // Pin behaviour to the SDK's bundled API version.
-  typescript: true,
-});
+/**
+ * Returns the shared Stripe client, creating it on first use.
+ *
+ * It is not created when the file loads because `new Stripe("")` throws. That
+ * used to crash the checkout and webhook routes, and `pnpm build`, with a
+ * confusing message whenever STRIPE_SECRET_KEY was missing.
+ */
+export function getStripe(): Stripe {
+  if (client) return client;
+
+  const secretKey = process.env.STRIPE_SECRET_KEY?.trim();
+  if (!secretKey) {
+    throw new Error(
+      "STRIPE_SECRET_KEY is not set. Add your Stripe test key to .env.local and restart the server.",
+    );
+  }
+
+  // Safety net: a live key on a developer's machine would charge real cards.
+  if (
+    process.env.NODE_ENV === "development" &&
+    /^(sk|rk)_live_/.test(secretKey)
+  ) {
+    throw new Error(
+      "STRIPE_SECRET_KEY is a LIVE key. Use a test key (sk_test_...) for local development.",
+    );
+  }
+
+  client = new Stripe(secretKey, { typescript: true });
+  return client;
+}

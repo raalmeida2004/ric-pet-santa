@@ -207,10 +207,12 @@ Open [http://localhost:3000](http://localhost:3000) to see the app.
 Use the [Stripe CLI](https://stripe.com/docs/stripe-cli) to forward events to your local server:
 
 ```bash
-stripe listen --forward-to localhost:3000/api/webhook
+stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded --forward-to localhost:3000/api/webhook
 ```
 
 Copy the printed signing secret into `STRIPE_WEBHOOK_SECRET`.
+
+For a full walkthrough, from creating the test price to paying with a test card, see [docs/stripe-test-mode.md](./docs/stripe-test-mode.md).
 
 ---
 
@@ -279,6 +281,7 @@ src/
 | `pnpm build` | Build for production |
 | `pnpm start` | Start the production server |
 | `pnpm lint` | Run ESLint |
+| `pnpm test` | Run the billing tests (no Stripe keys or database needed) |
 | `pnpm db:generate` | Generate Drizzle migration files |
 | `pnpm db:migrate` | Apply migrations to the database |
 | `pnpm db:push` | Push the schema directly to the database (no migration files) |

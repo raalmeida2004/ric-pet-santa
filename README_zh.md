@@ -207,7 +207,7 @@ pnpm dev
 使用 [Stripe CLI](https://stripe.com/docs/stripe-cli) 将事件转发到本地服务：
 
 ```bash
-stripe listen --forward-to localhost:3000/api/webhook
+stripe listen --events checkout.session.completed,checkout.session.async_payment_succeeded --forward-to localhost:3000/api/webhook
 ```
 
 将打印出的签名密钥填入 `STRIPE_WEBHOOK_SECRET`。
