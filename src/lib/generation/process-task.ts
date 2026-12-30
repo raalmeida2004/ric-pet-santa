@@ -1,6 +1,7 @@
 import { put } from "@vercel/blob";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
+import { usageDescription } from "@/lib/billing/usage";
 import { generationTask } from "@/db/schema/generation";
 import {
   consumeCredits,
@@ -108,7 +109,7 @@ async function applyKieRecord(
   if (!creditsDeducted) {
     try {
       const remaining = await consumeCredits(existing.userId, existing.creditsCost, {
-        description: "Portrait generation",
+        description: usageDescription(existing.outfitId),
         generationTaskId: taskId,
       });
       creditsDeducted = true;

@@ -4,6 +4,7 @@ import { db } from "@/db";
 import { user } from "@/db/schema/auth";
 import { creditTransaction, payment } from "@/db/schema/billing";
 import { getServerSession } from "@/lib/auth/get-session";
+import { OWNER_ROLE } from "@/lib/auth/owner";
 
 export async function GET(): Promise<NextResponse> {
   const session = await getServerSession();
@@ -15,7 +16,7 @@ export async function GET(): Promise<NextResponse> {
   const userId = session.user.id;
 
   const [account] = await db
-    .select({ credits: user.credits })
+    .select({ credits: user.credits, role: user.role })
     .from(user)
     .where(eq(user.id, userId))
     .limit(1);
@@ -35,6 +36,7 @@ export async function GET(): Promise<NextResponse> {
 
   return NextResponse.json({
     credits: account?.credits ?? 0,
+    isOwner: account?.role === OWNER_ROLE,
     payments,
     transactions,
   });

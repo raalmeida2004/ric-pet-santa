@@ -27,6 +27,7 @@ interface CreditTransaction {
 
 interface BillingData {
   credits: number;
+  isOwner?: boolean;
   payments: Payment[];
   transactions: CreditTransaction[];
 }
@@ -191,6 +192,15 @@ function BillingPageContent() {
               </p>
             </div>
           </div>
+        )}
+
+        {data?.isOwner && (
+          <Link
+            href="/sales"
+            className="mb-8 block rounded-2xl border border-slate-200 bg-white px-5 py-4 text-base font-bold text-red-700 shadow-sm transition hover:bg-red-50"
+          >
+            📊 Open your sales report
+          </Link>
         )}
 
         {error ? (
