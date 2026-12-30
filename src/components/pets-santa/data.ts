@@ -258,7 +258,7 @@ export const OUTFITS: Outfit[] = [
     emoji: '👒',
     iconName: 'DistinguishedLady',
     tagline: 'DISTINGUISHED LADY',
-    promptAccent: 'Paint it as an old master oil painting with rich colors and visible brushstrokes, shown inside an ornate antique gold frame that fills the edges of the picture. Dress the pet as a distinguished Victorian lady in an elegant emerald green velvet gown with a white lace collar, a pearl necklace, and a small feathered hat that leaves its eyes and ears visible'
+    promptAccent: 'Paint it as an old master oil painting with rich colors and visible brushstrokes, shown inside an ornate antique gold frame that fills the edges of the picture. Dress the pet as a distinguished Victorian lady in an elegant sapphire blue velvet gown with a white lace collar, a pearl necklace, and a small feathered hat that leaves its eyes and ears visible'
   },
   {
     id: 'watercolor',
