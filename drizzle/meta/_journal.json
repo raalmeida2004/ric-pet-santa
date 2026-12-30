@@ -10,6 +10,13 @@
       "breakpoints": true
     },
     {
+      "idx": 1,
+      "version": "7",
+      "when": 1782200000000,
+      "tag": "0001_special_songbird",
+      "breakpoints": true
+    },
+    {
       "idx": 2,
       "version": "7",
       "when": 1782300000000,

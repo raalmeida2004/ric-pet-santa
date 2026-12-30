@@ -64,27 +64,28 @@ export async function recordPaymentAndGrantCredits(
   input: RecordPaymentInput,
 ): Promise<number | null> {
   return db.transaction(async (tx) => {
-    const existing = await tx
-      .select({ id: payment.id })
-      .from(payment)
-      .where(eq(payment.stripeSessionId, input.stripeSessionId))
-      .limit(1);
+    // The unique stripeSessionId column decides who gets to add the credits.
+    // If two copies of a webhook arrive together, the second insert waits for
+    // the first transaction and then does nothing.
+    const paymentId = randomUUID();
+    const inserted = await tx
+      .insert(payment)
+      .values({
+        id: paymentId,
+        userId: input.userId,
+        stripeSessionId: input.stripeSessionId,
+        stripePaymentIntentId: input.stripePaymentIntentId ?? null,
+        amount: input.amount,
+        currency: input.currency,
+        credits: input.credits,
+        status: "completed",
+      })
+      .onConflictDoNothing({ target: payment.stripeSessionId })
+      .returning({ id: payment.id });
 
-    if (existing.length > 0) {
+    if (inserted.length === 0) {
       return null;
     }
-
-    const paymentId = randomUUID();
-    await tx.insert(payment).values({
-      id: paymentId,
-      userId: input.userId,
-      stripeSessionId: input.stripeSessionId,
-      stripePaymentIntentId: input.stripePaymentIntentId ?? null,
-      amount: input.amount,
-      currency: input.currency,
-      credits: input.credits,
-      status: "completed",
-    });
 
     const [updated] = await tx
       .update(user)

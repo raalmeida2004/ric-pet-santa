@@ -3,9 +3,13 @@ import type Stripe from "stripe";
 import { eq } from "drizzle-orm";
 import { db } from "@/db";
 import { user } from "@/db/schema/auth";
-import { stripe } from "@/lib/billing/stripe";
-import { CREDITS_PER_PURCHASE } from "@/lib/billing/config";
+import { getStripe } from "@/lib/billing/stripe";
 import { recordPaymentAndGrantCredits } from "@/lib/billing/credits";
+
+const PAYMENT_EVENTS = new Set<Stripe.Event.Type>([
+  "checkout.session.completed",
+  "checkout.session.async_payment_succeeded",
+]);
 
 async function resolveCheckoutUserId(
   checkoutSession: Stripe.Checkout.Session,
@@ -61,6 +65,14 @@ export async function POST(request: Request): Promise<NextResponse> {
     return NextResponse.json({ error: "Missing signature." }, { status: 400 });
   }
 
+  let stripe: Stripe;
+  try {
+    stripe = getStripe();
+  } catch (error) {
+    console.error("[webhook]", (error as Error).message);
+    return NextResponse.json({ error: "Webhook not configured." }, { status: 500 });
+  }
+
   const rawBody = await request.text();
 
   let event: Stripe.Event;
@@ -74,20 +86,44 @@ export async function POST(request: Request): Promise<NextResponse> {
     );
   }
 
-  if (event.type === "checkout.session.completed") {
+  if (PAYMENT_EVENTS.has(event.type)) {
     const checkoutSession = event.data.object as Stripe.Checkout.Session;
-    const userId = await resolveCheckoutUserId(checkoutSession);
-    const credits = Number(
-      checkoutSession.metadata?.credits ?? CREDITS_PER_PURCHASE,
-    );
 
-    if (!userId) {
-      console.error("[webhook] checkout.session.completed missing userId metadata");
-      // Acknowledge so Stripe stops retrying an event we can't act on.
+    // Card payments are already paid when checkout completes. Slower methods
+    // (such as bank debits) complete as "unpaid" and send
+    // checkout.session.async_payment_succeeded once the money arrives.
+    if (checkoutSession.payment_status === "unpaid") {
+      console.log(
+        `[webhook] session ${checkoutSession.id} is not paid yet, no credits added.`,
+      );
+      return NextResponse.json({ received: true });
+    }
+
+    // /api/checkout always attaches both of these. Without them, the payment
+    // was for something else sold through the same Stripe account.
+    const credits = Number(checkoutSession.metadata?.credits);
+    if (
+      !checkoutSession.metadata?.userId ||
+      !Number.isSafeInteger(credits) ||
+      credits <= 0
+    ) {
+      console.warn(
+        `[webhook] session ${checkoutSession.id} is not a credit purchase, ignored.`,
+      );
       return NextResponse.json({ received: true });
     }
 
     try {
+      const userId = await resolveCheckoutUserId(checkoutSession);
+
+      if (!userId) {
+        console.error(
+          `[webhook] session ${checkoutSession.id} was paid but has no matching user.`,
+        );
+        // Acknowledge so Stripe stops retrying an event we can't act on.
+        return NextResponse.json({ received: true });
+      }
+
       const newBalance = await recordPaymentAndGrantCredits({
         userId,
         stripeSessionId: checkoutSession.id,
