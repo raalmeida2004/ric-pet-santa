@@ -1,3 +1,13 @@
+// Credits never expire, so the pricing wording is the same all year.
+const pricing = {
+  pricingBadge: '✨ One simple pack',
+  pricingTitle: "Bring Some Magic to Your Pet's Photo",
+  pricingText:
+    'Top up your credits and generate portraits whenever inspiration strikes—no recurring subscriptions.',
+  packName: 'Portrait Pack',
+  packCredits: '200 Credits',
+};
+
 // Wording that changes with the season: "christmas" shows during the dates in
 // src/lib/season.ts and "everyday" shows the rest of the year.
 const christmas = {
@@ -26,12 +36,7 @@ const christmas = {
   footerText:
     'Make beautiful, customizable holiday portraits. Dress your furry friends in Christmas outfits.',
   footerLove: 'Made with holiday love 🐾',
-  pricingBadge: '🎁 One simple pack',
-  pricingTitle: "Bring Christmas Joy to Your Pet's Photo",
-  pricingText:
-    'Top up your credits and generate festive portraits whenever inspiration strikes—no recurring subscriptions.',
-  packName: 'Holiday Pack',
-  packCredits: '200 Holiday Credits',
+  ...pricing,
 };
 
 const everyday: typeof christmas = {
@@ -60,12 +65,7 @@ const everyday: typeof christmas = {
   footerText:
     'Make beautiful, customizable pet portraits. Dress your furry friends up for birthdays, special days, and storybook adventures.',
   footerLove: 'Made with love 🐾',
-  pricingBadge: '✨ One simple pack',
-  pricingTitle: "Bring Some Magic to Your Pet's Photo",
-  pricingText:
-    'Top up your credits and generate portraits whenever inspiration strikes—no recurring subscriptions.',
-  packName: 'Portrait Pack',
-  packCredits: '200 Credits',
+  ...pricing,
 };
 
 export const SITE_COPY = { christmas, everyday };
