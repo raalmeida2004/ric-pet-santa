@@ -6,7 +6,7 @@ import { Download, ImageIcon, Lock, RefreshCw, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { OUTFITS, BACKGROUNDS, themesFor } from './data';
 import { useSeason } from './season-provider';
-import { BackgroundOption, Outfit, Theme } from './types';
+import { BackgroundOption, Outfit, Theme, ThemeId } from './types';
 import { downloadImage } from '@/lib/download';
 import { useSession } from '@/lib/auth/client';
 import { CREDITS_PER_GENERATION } from '@/lib/billing/config';
@@ -47,7 +47,13 @@ function StepHeading({
   );
 }
 
-export default function PortraitStudio({ isDarkMode = false }: { isDarkMode?: boolean }) {
+export default function PortraitStudio({
+  isDarkMode = false,
+  onThemeChange,
+}: {
+  isDarkMode?: boolean;
+  onThemeChange?: (themeId: ThemeId) => void;
+}) {
   const { data: session, isPending: isSessionPending } = useSession();
   const isLoggedIn = !!session?.user;
 
@@ -75,6 +81,7 @@ export default function PortraitStudio({ isDarkMode = false }: { isDarkMode?: bo
   const chooseTheme = (theme: Theme) => {
     if (theme.id === selectedTheme.id) return;
     setSelectedTheme(theme);
+    onThemeChange?.(theme.id);
     setSelectedOutfit(outfitsFor(theme)[0]);
     setSelectedBackground(backgroundsFor(theme)[0]);
   };
