@@ -366,6 +366,12 @@ export default function PortraitStudio({ isDarkMode = false }: { isDarkMode?: bo
                 Use a different photo
               </button>
             </p>
+            <p className="mt-4 rounded-xl bg-amber-50 p-3 text-center text-sm font-semibold text-slate-800">
+              ⭐ How did we do?{' '}
+              <Link href="/review" className="text-red-700 underline">
+                Leave a review
+              </Link>
+            </p>
           </div>
         ) : (
           <div>

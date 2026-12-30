@@ -78,7 +78,7 @@ Track remaining credits, purchase history, and a full ledger of every credit ear
 | 💳 **Credit-based billing** | Stripe Checkout with signature-verified webhooks |
 | 📦 **My Creations gallery** | Original vs. AI-result comparisons, saved per user |
 | 🌗 **Light / dark theme** | Full theme support out of the box |
-| 🔒 **Privacy-first** | Uploaded photos are kept in Vercel Blob at public, hard-to-guess addresses and are not deleted automatically |
+| 🔒 **Privacy-first** | Uploaded photos are kept in Vercel Blob at public, hard-to-guess addresses and stay until the user deletes the portrait in My Creations |
 
 ---
 

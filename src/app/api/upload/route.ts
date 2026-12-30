@@ -1,6 +1,7 @@
 import { put } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth/get-session";
+import { uploadFolder } from "@/lib/generation/delete-task";
 
 const ALLOWED_CONTENT_TYPES = [
   "image/jpeg",
@@ -45,7 +46,7 @@ export async function POST(request: Request): Promise<NextResponse> {
     // Server-side upload: the outbound request to Vercel Blob goes through the
     // Node fetch (undici) global dispatcher, so it uses the proxy configured in
     // instrumentation.ts. BLOB_READ_WRITE_TOKEN is read from the environment.
-    const blob = await put(file.name, file, {
+    const blob = await put(`${uploadFolder(session.user.id)}${file.name}`, file, {
       access: "public",
       addRandomSuffix: true,
     });

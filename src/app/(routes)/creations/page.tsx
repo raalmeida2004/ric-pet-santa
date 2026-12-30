@@ -9,7 +9,9 @@ import {
   Loader2,
   RefreshCw,
   Sparkles,
+  Trash2,
 } from 'lucide-react';
+import { toast } from 'sonner';
 import { OUTFITS, BACKGROUNDS } from '@/components/pets-santa/data';
 import BrandLogo from '@/components/pets-santa/brand-logo';
 import { downloadImage } from '@/lib/download';
@@ -69,6 +71,7 @@ export default function CreationsPage() {
   const [tasks, setTasks] = React.useState<CreationTask[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
   const [error, setError] = React.useState<string | null>(null);
+  const [deletingId, setDeletingId] = React.useState<string | null>(null);
 
   const loadCreations = React.useCallback(async () => {
     setIsLoading(true);
@@ -107,6 +110,26 @@ export default function CreationsPage() {
     return () => clearInterval(interval);
   }, [tasks, loadCreations]);
 
+  const deleteCreation = async (task: CreationTask) => {
+    const ok = window.confirm(
+      "Delete this portrait and the original photo?\n\nThis can't be undone, and credits are not returned. If you made other portraits from the same photo, the photo stays until you delete those too.",
+    );
+    if (!ok) return;
+
+    setDeletingId(task.id);
+    try {
+      const res = await fetch(`/api/creations/${task.id}`, { method: 'DELETE' });
+      const json = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(json?.error || 'Could not delete it. Please try again.');
+      setTasks((prev) => prev.filter((item) => item.id !== task.id));
+      toast.success('Deleted.');
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : 'Could not delete it. Please try again.');
+    } finally {
+      setDeletingId(null);
+    }
+  };
+
   return (
     <main className="min-h-screen bg-slate-50/50 text-slate-800">
       <header className="sticky top-0 z-40 backdrop-blur-md border-b border-slate-100 bg-white/90">
@@ -142,6 +165,15 @@ export default function CreationsPage() {
             <RefreshCw className={`w-4 h-4 ${isLoading ? 'animate-spin' : ''}`} /> Refresh
           </button>
         </div>
+
+        {tasks.some((task) => task.status === 'success') && (
+          <p className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-base font-semibold text-slate-800">
+            ⭐ How did we do? We&apos;d love to hear what you think.{' '}
+            <Link href="/review" className="text-red-700 underline">
+              Leave a review
+            </Link>
+          </p>
+        )}
 
         {error ? (
           <div className="rounded-2xl border border-slate-200 bg-white p-10 text-center">
@@ -235,20 +267,36 @@ export default function CreationsPage() {
                       −{task.creditsCost} credits
                     </p>
                   )}
-                  {task.generatedImageUrl && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        void downloadImage(
-                          task.generatedImageUrl!,
-                          `Costume_My_Pet_Portrait_${task.outfitId ?? 'pet'}.png`,
-                        )
-                      }
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700"
-                    >
-                      <Download className="h-3.5 w-3.5" /> Download
-                    </button>
-                  )}
+                  <div className="flex items-center justify-between gap-3 pt-1">
+                    {task.generatedImageUrl ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void downloadImage(
+                            task.generatedImageUrl!,
+                            `Costume_My_Pet_Portrait_${task.outfitId ?? 'pet'}.png`,
+                          )
+                        }
+                        className="inline-flex items-center gap-1.5 py-2 text-sm font-bold text-emerald-700 hover:text-emerald-800"
+                      >
+                        <Download className="h-4 w-4" /> Download
+                      </button>
+                    ) : (
+                      <span />
+                    )}
+                    {(task.status === 'success' || task.status === 'fail') && (
+                      <button
+                        type="button"
+                        onClick={() => void deleteCreation(task)}
+                        disabled={deletingId !== null}
+                        aria-label={`Delete ${getOutfitLabel(task.outfitId)} portrait`}
+                        className="inline-flex items-center gap-1.5 py-2 text-sm font-bold text-red-700 hover:text-red-800 disabled:opacity-60"
+                      >
+                        <Trash2 className="h-4 w-4" />{' '}
+                        {deletingId === task.id ? 'Deleting…' : 'Delete'}
+                      </button>
+                    )}
+                  </div>
                 </div>
               </article>
             ))}

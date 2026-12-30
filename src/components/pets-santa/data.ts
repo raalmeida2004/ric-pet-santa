@@ -566,6 +566,6 @@ export const FAQS: FAQ[] = [
   {
     id: 'safety',
     question: 'What happens to my pet\'s photos?',
-    answer: 'Your photo is saved in our online storage and sent to an outside AI service that makes the portrait. We keep your photos and portraits, and they are not deleted automatically. Each picture has a long web address that is hard to guess, but anyone who has that address can open it. We do not sell your photos.'
+    answer: 'Your photo is saved in our online storage and sent to an outside AI service that makes the portrait. We keep your photos and portraits until you delete them. To delete a portrait and the photo it was made from, use the Delete button on the My Creations page. The AI service may keep its own copy for a while. Each picture has a long web address that is hard to guess, but anyone who has that address can open it. We do not sell your photos.'
   }
 ];
