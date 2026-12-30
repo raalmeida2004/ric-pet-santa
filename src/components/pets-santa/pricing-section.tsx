@@ -115,19 +115,6 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
           </button>
         </div>
       </div>
-
-      {/* Money Back Guarantee Disclaimer Block */}
-      <div className={`mt-16 border-t pt-8 flex flex-col sm:flex-row items-center gap-4 text-left max-w-5xl mx-auto ${
-        isDarkMode ? 'border-slate-800' : 'border-slate-200/60'
-      }`}>
-        <span className="text-4xl select-none text-red-500">🛡️</span>
-        <div>
-          <h4 className={`text-sm font-bold ${isDarkMode ? 'text-white' : 'text-slate-950'}`}>100% Happiness Guarantee</h4>
-          <p className="text-xs text-slate-700 mt-1 leading-relaxed font-semibold">
-            If the generated AI robes or custom sticker placements don't look completely adorable on your furry companion, send us a ticket within 14 days and we'll issue a full, instant refund. No questions asked!
-          </p>
-        </div>
-      </div>
     </section>
   );
 }
