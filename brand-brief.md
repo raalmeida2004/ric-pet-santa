@@ -21,17 +21,18 @@
 - **[REPO]** Price: $10 one time for 200 credits. Each portrait uses 20 credits, so that's 10 portraits, or $1 each. No subscription.
 - **[REPO]** Creating an account is free. Credits are only used when a portrait is created successfully.
 - **[REPO]** Gift codes for free credits are built, on the branch above.
-- **[RICK]** Website address: _blank, none is in the repository_
+- **[CONFIRMED]** Website address: not picked yet (2026-12-30).
+- **[GUESS]** Suggested address: petpixiestudio.com. It matches the app name and showed as available on 2026-12-30.
 - **[CONFIRMED]** Rick wants to add other photo options to the app (2026-12-30).
 - **[GUESS]** That means portraits beyond Christmas, for other seasons and occasions. All 6 outfits are Christmas ones today, so don't post about new options until they're live.
-- **[RICK]** Which new options come first: _blank_
+- **[CONFIRMED]** Asked what to add first, Rick said the app looks fine the way it is. No new options for now.
 
 ## Customer
 
 - **[REPO]** The app speaks to pet owners who want a portrait for holiday cards, gifts, and sharing with family and friends.
 - **[GUESS]** One person to picture: a dog or cat owner who treats the pet as family, sends holiday cards or posts pet photos, and doesn't want to learn photo editing.
 - **[GUESS]** What they dislike: wrestling a pet into a real costume, and paying for a photo session.
-- **[RICK]** A real person who has bought or would buy: _blank_
+- **[CONFIRMED]** Any pet owner with a photo: Rick's friends, family, and people Rick meets on the street.
 
 ## Primary CTA
 
@@ -40,19 +41,20 @@
 ## Strong Opinion / Wedge
 
 - **[GUESS]** "Stop stuffing your pet into a Santa suit. The best holiday pet photo is one where the pet never wore a costume."
-- **[RICK]** Rick's own opinion, in Rick's words: _blank_
+- **[CONFIRMED]** In Rick's words: "I think the app is great. The pictures are fantastic. When I first saw them I was very impressed with them."
+- **[RICK]** That's pride in the product, not yet an opinion others would argue with. Still open.
 
 ## Story Vault
 
-- **[RICK]** A recent story, win or mistake: _blank_
-- **[RICK]** Why Rick started this: _blank_
-- **[RICK]** The question people ask most: _blank_
+- **[CONFIRMED]** Rick has been showing people the pictures the app makes. They like them and want to try it themselves.
+- **[CONFIRMED]** To make money, and to learn some AI and coding in new languages.
+- **[CONFIRMED]** "How did you do that?" (how Rick created the app)
 
 ## Voice
 
 - **[GUESS]** Warm and personal, with a playful side.
 - **[REPO]** Wording the app already uses: "Make your furry friend this season's star!" and "Made for Pet Lovers, Built for the Holidays".
-- **[RICK]** Rick's voice in 5 words: _blank_
+- **[RICK]** The writing style in 5 words: _still open, the question was unclear_
 
 ## Don't use in posts until checked
 
@@ -63,7 +65,7 @@ The app's pages say these things, but the code doesn't back them up or something
 - **[REPO]** Photos "deleted automatically" and "never stored long term". No code that deletes photos was found, and uploads are saved at public web addresses.
 - **[REPO]** "Pristine resolutions ready for print". The app asks for the 1K image size, the smallest of its 3 settings.
 - **[REPO]** "Priority generation" in the $10 pack. No code for it was found.
-- **[RICK]** The 14-day "full, instant refund" promise is on the pricing page. Will Rick honor it? _blank_
+- **[CONFIRMED]** Never promise refunds. Rick wants the 14-day "full, instant refund" promise gone. It's removed on the branch `remove-refund-promise`; other branches still have it.
 
 ## Universal Voice Rules (apply to every post)
 
