@@ -57,16 +57,17 @@
 - **[REPO]** Wording the app already uses: "Make your furry friend this season's star!" and "Made for Pet Lovers, Built for the Holidays".
 - **[RICK]** The writing style in 5 words: _still open, the question was unclear_
 
-## Don't use in posts until checked
+## Don't say in posts
 
-The app's pages say these things, but the code doesn't back them up or something else contradicts them.
+These claims were taken off the site on the branch `costume-my-pet` on 2026-12-30 because the app doesn't back them up. Other branches still have them.
 
-- **[REPO]** The 3 testimonials (Emma, Lucas, Nina) use stock photos from Unsplash, and nothing in the repository shows they're real customers. Don't quote them.
-- **[REPO]** "Completely free" on the home page. Portraits cost credits.
-- **[REPO]** Photos "deleted automatically" and "never stored long term". No code that deletes photos was found, and uploads are saved at public web addresses.
-- **[REPO]** "Pristine resolutions ready for print". The app asks for the 1K image size, the smallest of its 3 settings.
-- **[REPO]** "Priority generation" in the $10 pack. No code for it was found.
-- **[CONFIRMED]** Never promise refunds. Rick wants the 14-day "full, instant refund" promise gone. It's removed on the branch `remove-refund-promise`; other branches still have it.
+- **[REPO]** Customer reviews from Emma, Lucas and Nina. Only use reviews from real customers, with their OK.
+- **[REPO]** Free portraits, or "no registration required". An account is free, but portraits cost credits.
+- **[REPO]** Photos are private or deleted automatically. They're kept, and anyone with a picture's web address can open it.
+- **[REPO]** Print-ready quality. Pictures are about 1,000 pixels wide.
+- **[REPO]** Priority generation, best value, or a holiday special.
+- **[CONFIRMED]** Never promise refunds.
+- **[CONFIRMED]** The first two pictures of Greeta (gold frame and armor) were made on another website. Don't show them as this app's work.
 
 ## Universal Voice Rules (apply to every post)
 
