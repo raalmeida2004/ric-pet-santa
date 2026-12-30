@@ -1,4 +1,4 @@
-# Brand Brief: Pet Pixie Studio
+# Brand Brief: Costume My Pet
 
 > Drafted: 2026-12-30. Update this file as the business evolves.
 >
@@ -11,7 +11,8 @@
 > - **[RICK]** is blank until Rick fills it in.
 >
 > [REPO] facts were read from the branch `claudesand/practical-faraday-uz6u26`, where the
-> app is called Pet Pixie Studio. The `main` branch still uses the old name, Pets Santa.
+> app is called Pet Pixie Studio. It's renamed Costume My Pet on the branch `costume-my-pet`.
+> The `main` branch still uses the oldest name, Pets Santa.
 
 ## Business
 
@@ -21,8 +22,8 @@
 - **[REPO]** Price: $10 one time for 200 credits. Each portrait uses 20 credits, so that's 10 portraits, or $1 each. No subscription.
 - **[REPO]** Creating an account is free. Credits are only used when a portrait is created successfully.
 - **[REPO]** Gift codes for free credits are built, on the branch above.
-- **[CONFIRMED]** Website address: not picked yet (2026-12-30).
-- **[GUESS]** Suggested address: petpixiestudio.com. It matches the app name and showed as available on 2026-12-30.
+- **[CONFIRMED]** Name: Costume My Pet. Don't use Pet Pixie in posts.
+- **[CONFIRMED]** Website address: costumemypet.com. It showed as available on 2026-12-30 but isn't bought yet, so don't post it until it's live.
 - **[CONFIRMED]** Rick wants to add other photo options to the app (2026-12-30).
 - **[GUESS]** That means portraits beyond Christmas, for other seasons and occasions. All 6 outfits are Christmas ones today, so don't post about new options until they're live.
 - **[CONFIRMED]** Asked what to add first, Rick said the app looks fine the way it is. No new options for now.
