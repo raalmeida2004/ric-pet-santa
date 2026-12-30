@@ -3,18 +3,21 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { 
-  Sparkles, ChevronDown, Star, TreePine, 
+  Sparkles, ChevronDown, Star, 
   Download, Palette, Zap, ShieldCheck, Moon, Sun, CreditCard, ImageIcon
 } from 'lucide-react';
-import { FEATURES, TESTIMONIALS, FAQS } from './data';
+import { themesFor, FEATURES, TESTIMONIALS, FAQS } from './data';
 import PortraitStudio from './portrait-studio';
 import BeforeAfterSlider from './before-after-slider';
 import LoginModal from './login-modal';
 import PricingSection from './pricing-section';
 import { useSession, signOut } from '@/lib/auth/client';
 import BrandLogo from './brand-logo';
+import ThemeShowcase from './theme-showcase';
+import { useSeason } from './season-provider';
 
 export default function PetsSantaLanding() {
+  const { isChristmas, copy } = useSeason();
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [openFaqId, setOpenFaqId] = useState<string | null>(null);
 
@@ -63,8 +66,8 @@ export default function PetsSantaLanding() {
     switch (iconName) {
       case 'Sparkles':
         return <Sparkles className="w-5 h-5 text-red-500" />;
-      case 'TreePine':
-        return <TreePine className="w-5 h-5 text-red-500" />;
+      case 'Image':
+        return <ImageIcon className="w-5 h-5 text-red-500" />;
       case 'Download':
         return <Download className="w-5 h-5 text-red-500" />;
       case 'Palette':
@@ -240,7 +243,7 @@ export default function PetsSantaLanding() {
           <PortraitStudio isDarkMode={isDarkMode} />
         </section>
 
-        {/* 3. AI Christmas Pet Photo Templates comparison section */}
+        {/* 3. Showcase: before/after pictures at Christmas, theme cards the rest of the year */}
         <section className={`py-16 border-y ${
           isDarkMode ? 'bg-slate-900/40 border-slate-900' : 'bg-slate-50 border-slate-100'
         }`}>
@@ -248,15 +251,15 @@ export default function PetsSantaLanding() {
             <h2 className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
               isDarkMode ? 'text-white' : 'text-slate-900'
             }`}>
-              AI Christmas Pet Photo Templates
+              {copy.showcaseTitle}
             </h2>
             <p className="text-slate-700 text-xs sm:text-sm mt-3 max-w-2xl mx-auto leading-relaxed">
-              Upload a photo of your pet and let AI turn it into a festive holiday portrait. Dress your pet in Santa, Elf, or Reindeer outfits, add cozy winter scenes, Christmas trees, lights, and gifts—no manual photoshop editing needed. Just upload, design, and download your Christmas card online completely free.
+              {copy.showcaseText}
             </p>
 
             {/* Before-and-After Comparisons drag slider */}
             <div className="mt-8">
-              <BeforeAfterSlider />
+              {isChristmas ? <BeforeAfterSlider /> : <ThemeShowcase themes={themesFor(isChristmas)} />}
             </div>
           </div>
         </section>
@@ -270,7 +273,7 @@ export default function PetsSantaLanding() {
               Features
             </h2>
             <p className="text-slate-700 text-xs sm:text-sm mt-2">
-              Everything you need to create festive pet portraits in seconds. Our AI handles the lighting, shadows, and composition.
+              {copy.featuresLine}
             </p>
           </div>
 
@@ -303,26 +306,26 @@ export default function PetsSantaLanding() {
           </div>
         </section>
 
-        {/* 5. Styled Red Promo Banner (Made for Pet Lovers, Built for the Holidays) */}
+        {/* 5. Styled Red Promo Banner */}
         <section className="bg-red-600 text-white rounded-none relative overflow-hidden py-16 px-6">
           <div className="absolute top-0 right-0 text-white/5 text-9xl pointer-events-none select-none font-extrabold">
-            🎄❄️
+            {copy.promoOrnaments}
           </div>
           <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
             
             {/* Left Texts Description */}
             <div className="lg:col-span-7 text-left space-y-6">
               <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif italic leading-tight text-white font-semibold">
-                Made for Pet Lovers, <br /> Built for the Holidays
+                Made for Pet Lovers, <br /> {copy.promoTitle}
               </h2>
               <p className="text-white text-sm sm:text-base leading-relaxed font-semibold max-w-xl">
-                Pet Pixie Studio helps you turn everyday pet snaps into festive high-fidelity holiday portraits you&apos;ll actually want to share. No complicated canvas tools, editing skills, or layout experience—just upload and generate.
+                {copy.promoText}
               </p>
 
               {/* Checklist bullets */}
               <div className="space-y-3 pt-2">
                 {[
-                  "Perfect for holiday greetings, card prints, and gifts",
+                  copy.promoBullet,
                   "Great for sharing on social posts, family groups, and newsletters",
                   "Works seamlessly for dogs, cats, bunnies, birds, and other animals"
                 ].map((item, idx) => (
@@ -343,12 +346,21 @@ export default function PetsSantaLanding() {
               
               {/* Main Beagle Photo */}
               <div className="relative aspect-[3/2] w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 transform hover:scale-[1.02] transition-transform">
-                <img 
-                  src="/beagle_christmas_banner_1782113066947.jpg" 
-                  alt="Cheerful Christmas Beagle near Fireplace" 
-                  className="w-full h-full object-cover"
-                  referrerPolicy="no-referrer"
-                />
+                {isChristmas ? (
+                  <img 
+                    src="/beagle_christmas_banner_1782113066947.jpg" 
+                    alt="Cheerful Christmas Beagle near Fireplace" 
+                    className="w-full h-full object-cover"
+                    referrerPolicy="no-referrer"
+                  />
+                ) : (
+                  <div
+                    aria-hidden
+                    className="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-900 to-yellow-600 text-8xl"
+                  >
+                    🐶👑
+                  </div>
+                )}
 
                 {/* Overlaid Badge - Matches "Instant Magic" capsule in bottom left of dog portrait */}
                 <div className="absolute bottom-4 left-4 bg-white text-slate-800 p-3 rounded-2xl shadow-xl flex items-center gap-2.5 max-w-[200px] border border-slate-100">
@@ -364,7 +376,8 @@ export default function PetsSantaLanding() {
           </div>
         </section>
 
-        {/* 6. What Pet Owners Are Saying (Testimonials) */}
+        {/* 6. What Pet Owners Are Saying. The quotes are about Christmas, so they show only in season. */}
+        {isChristmas && (
         <section className={`py-20 text-center ${
           isDarkMode ? 'bg-slate-900/30' : 'bg-slate-50/30'
         }`}>
@@ -425,6 +438,7 @@ export default function PetsSantaLanding() {
             </div>
           </div>
         </section>
+        )}
 
         {/* Brand Pricing Plans Section - Directly Embedded */}
         <div className={`border-t ${isDarkMode ? 'border-slate-900 bg-slate-950/20' : 'border-slate-150 bg-slate-50/20'}`}>
@@ -440,7 +454,7 @@ export default function PetsSantaLanding() {
               Frequently Asked Questions
             </h2>
             <p className="text-slate-700 text-xs sm:text-sm mt-2">
-              Common questions about Pet Pixie Studio holiday portraits.
+              {copy.faqLine}
             </p>
           </div>
 
@@ -486,15 +500,15 @@ export default function PetsSantaLanding() {
         {/* 8. Bottom CTA Banner (Dark navy background) */}
         <section className="bg-slate-950 text-white rounded-none py-20 px-6 text-center relative overflow-hidden border-t border-slate-800">
           {/* background glowing ornaments */}
-          <div className="absolute top-10 left-10 text-white/5 text-7xl select-none pointer-events-none">❄️</div>
-          <div className="absolute bottom-10 right-10 text-white/5 text-8xl select-none pointer-events-none">🔔</div>
+          <div className="absolute top-10 left-10 text-white/5 text-7xl select-none pointer-events-none">{copy.ctaOrnaments[0]}</div>
+          <div className="absolute bottom-10 right-10 text-white/5 text-8xl select-none pointer-events-none">{copy.ctaOrnaments[1]}</div>
           
           <div className="max-w-2xl mx-auto space-y-6">
             <h2 className="text-3xl sm:text-4xl font-serif text-white font-semibold">
-              Ready to Make Your Pet&apos;s <br /> <span className="italic">Christmas Portrait</span>?
+              Ready to Make Your Pet&apos;s <br /> <span className="italic">{copy.ctaPortrait}</span>?
             </h2>
             <p className="text-slate-300 text-sm max-w-sm mx-auto leading-relaxed font-semibold">
-              Upload a photo of your cozy puppy, fluffy cat, or cute pet companion and generate your first festive card look in seconds.
+              {copy.ctaText}
             </p>
 
             {/* Buttons */}
@@ -531,10 +545,10 @@ export default function PetsSantaLanding() {
           <div className="md:col-span-6 space-y-3">
             <BrandLogo size="sm" />
             <p className="leading-relaxed max-w-sm font-semibold text-xs">
-              Make beautiful, customizable holiday portraits in seconds. Dress your furry friends in standard high-fidelity Christmas outfits using the power of interactive browser design.
+              {copy.footerText}
             </p>
             <p className="text-xs font-mono">
-              © 2026 Pet Pixie Studio. All rights registered. Made with holiday love 🐾
+              © 2026 Pet Pixie Studio. All rights registered. {copy.footerLove}
             </p>
           </div>
 

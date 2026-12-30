@@ -1,4 +1,7 @@
+"use client";
+
 import { cn } from "@/lib/utils";
+import { useSeason } from "./season-provider";
 
 type BrandLogoSize = "sm" | "md" | "lg";
 
@@ -41,12 +44,13 @@ export default function BrandLogo({
   showSubtitle = false,
 }: BrandLogoProps) {
   const classes = sizeClasses[size];
+  const { copy } = useSeason();
 
   return (
     <span className={cn("flex items-center gap-2", className)}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/pets-santa-logo.svg"
+        src={copy.logo}
         alt={showText ? "" : "Pet Pixie Studio"}
         aria-hidden={showText}
         className={cn(

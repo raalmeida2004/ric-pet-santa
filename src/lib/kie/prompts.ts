@@ -1,17 +1,23 @@
-import { OUTFITS, BACKGROUNDS } from "@/components/pets-santa/data";
+import { OUTFITS, BACKGROUNDS, THEMES } from "@/components/pets-santa/data";
 
 export function buildPortraitPrompt(
   outfitId: string,
   backgroundId: string,
 ): string {
   const outfit = OUTFITS.find((item) => item.id === outfitId) ?? OUTFITS[0];
+  // The outfit decides the theme, so the wording always matches the occasion.
+  const theme = THEMES.find((item) => item.id === outfit.themeId) ?? THEMES[0];
+  const themeBackgrounds = BACKGROUNDS.filter(
+    (item) => item.themeId === theme.id,
+  );
   const background =
-    BACKGROUNDS.find((item) => item.id === backgroundId) ?? BACKGROUNDS[0];
+    themeBackgrounds.find((item) => item.id === backgroundId) ??
+    themeBackgrounds[0];
 
   return [
-    "Create a festive, photorealistic Christmas portrait of the pet in the reference image.",
+    `Create a ${theme.promptPortrait} portrait of the pet in the reference image.`,
     outfit.promptAccent + ".",
-    `Place the pet in a ${background.name} holiday scene with warm festive lighting, seasonal decorations, and cozy Christmas atmosphere.`,
+    `Place the pet in a ${background.name} ${theme.promptScene}.`,
     "Preserve the pet's facial features, fur texture, and expression.",
     "High quality, detailed, professional pet portrait photography.",
   ].join(" ");
