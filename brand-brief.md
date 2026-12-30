@@ -2,9 +2,10 @@
 
 > Drafted: 2026-12-30. Update this file as the business evolves.
 >
-> **Status: draft. Rick has not confirmed anything here yet.**
+> **Status: draft. Only the lines marked [CONFIRMED] have been confirmed by Rick.**
 >
 > How to read the labels:
+> - **[CONFIRMED]** is something Rick said.
 > - **[REPO]** comes from the app's own code or wording. It still needs Rick's OK.
 > - **[GUESS]** is a suggestion with nothing solid behind it. Don't post it as fact.
 > - **[RICK]** is blank until Rick fills it in.
@@ -21,7 +22,9 @@
 - **[REPO]** Creating an account is free. Credits are only used when a portrait is created successfully.
 - **[REPO]** Gift codes for free credits are built, on the branch above.
 - **[RICK]** Website address: _blank, none is in the repository_
-- **[RICK]** What it sells outside the Christmas season: _blank, every outfit is a Christmas one_
+- **[CONFIRMED]** Rick wants to add other photo options to the app (2026-12-30).
+- **[GUESS]** That means portraits beyond Christmas, for other seasons and occasions. All 6 outfits are Christmas ones today, so don't post about new options until they're live.
+- **[RICK]** Which new options come first: _blank_
 
 ## Customer
 
