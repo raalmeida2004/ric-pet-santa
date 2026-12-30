@@ -1,45 +1,5 @@
-// Credits never expire, so the pricing wording is the same all year.
-const pricing = {
-  pricingBadge: '✨ One simple pack',
-  pricingTitle: "Bring Some Magic to Your Pet's Photo",
-  pricingText:
-    'Top up your credits and generate portraits whenever inspiration strikes—no recurring subscriptions.',
-  packName: 'Portrait Pack',
-  packCredits: '200 Credits',
-};
-
-// Wording that changes with the season: "christmas" shows during the dates in
-// src/lib/season.ts and "everyday" shows the rest of the year.
-const christmas = {
-  metaTitle: 'Costume My Pet - AI Christmas Portrait Generator',
-  metaDescription:
-    'Upload a photo and dress your pet in Santa, Elf, or Reindeer outfits—perfect for holiday cards and family letters.',
-  logo: '/pets-santa-logo.svg',
-  authOrnaments: ['❄️', '🎄'],
-  signInLine: 'Sign in to continue creating festive pet portraits',
-  signUpLine: 'Join Costume My Pet and start making festive pet portraits',
-  showcaseTitle: 'AI Christmas Pet Photo Templates',
-  showcaseText:
-    'Upload a photo of your pet and let AI turn it into a festive holiday portrait. Dress your pet in Santa, Elf, or Reindeer outfits, add cozy winter scenes, Christmas trees, lights, and gifts—no manual photoshop editing needed.',
-  featuresLine:
-    'Everything you need to create festive pet portraits. Our AI handles the lighting, shadows, and composition.',
-  promoTitle: 'Built for the Holidays',
-  promoText:
-    "Costume My Pet helps you turn everyday pet snaps into festive holiday portraits you'll actually want to share. No complicated canvas tools, editing skills, or layout experience—just upload and generate.",
-  promoBullet: 'Perfect for holiday greetings and gifts',
-  promoOrnaments: '🎄❄️',
-  faqLine: 'Common questions about Costume My Pet holiday portraits.',
-  ctaPortrait: 'Christmas Portrait',
-  ctaText:
-    'Upload a photo of your cozy puppy, fluffy cat, or cute pet companion and generate your first festive look.',
-  ctaOrnaments: ['❄️', '🔔'],
-  footerText:
-    'Make beautiful, customizable holiday portraits. Dress your furry friends in Christmas outfits.',
-  footerLove: 'Made with holiday love 🐾',
-  ...pricing,
-};
-
-const everyday: typeof christmas = {
+// The site's wording. It is the same all year; Christmas is only a theme people can pick.
+export const SITE_COPY = {
   metaTitle: 'Costume My Pet - AI Pet Portrait Generator',
   metaDescription:
     'Upload a photo and dress your pet up for a birthday, Valentine’s Day, Halloween, or a storybook adventure.',
@@ -65,7 +25,10 @@ const everyday: typeof christmas = {
   footerText:
     'Make beautiful, customizable pet portraits. Dress your furry friends up for birthdays, special days, and storybook adventures.',
   footerLove: 'Made with love 🐾',
-  ...pricing,
+  pricingBadge: '✨ One simple pack',
+  pricingTitle: "Bring Some Magic to Your Pet's Photo",
+  pricingText:
+    'Top up your credits and generate portraits whenever inspiration strikes—no recurring subscriptions.',
+  packName: 'Portrait Pack',
+  packCredits: '200 Credits',
 };
-
-export const SITE_COPY = { christmas, everyday };

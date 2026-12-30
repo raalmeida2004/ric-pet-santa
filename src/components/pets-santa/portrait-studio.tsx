@@ -5,8 +5,8 @@ import Link from 'next/link';
 import { Download, ImageIcon, Lock, RefreshCw, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
 import { OUTFITS, BACKGROUNDS, themesFor } from './data';
-import { useSeason } from './season-provider';
-import { BackgroundOption, Outfit, Theme, ThemeId } from './types';
+import { useIsChristmas } from './season-provider';
+import { BackgroundOption, Outfit, Theme } from './types';
 import { downloadImage } from '@/lib/download';
 import { useSession } from '@/lib/auth/client';
 import { CREDITS_PER_GENERATION } from '@/lib/billing/config';
@@ -47,17 +47,11 @@ function StepHeading({
   );
 }
 
-export default function PortraitStudio({
-  isDarkMode = false,
-  onThemeChange,
-}: {
-  isDarkMode?: boolean;
-  onThemeChange?: (themeId: ThemeId) => void;
-}) {
+export default function PortraitStudio({ isDarkMode = false }: { isDarkMode?: boolean }) {
   const { data: session, isPending: isSessionPending } = useSession();
   const isLoggedIn = !!session?.user;
 
-  const { isChristmas } = useSeason();
+  const isChristmas = useIsChristmas();
   const themes = themesFor(isChristmas);
 
   const [selectedTheme, setSelectedTheme] = useState<Theme>(themes[0]);
@@ -81,7 +75,6 @@ export default function PortraitStudio({
   const chooseTheme = (theme: Theme) => {
     if (theme.id === selectedTheme.id) return;
     setSelectedTheme(theme);
-    onThemeChange?.(theme.id);
     setSelectedOutfit(outfitsFor(theme)[0]);
     setSelectedBackground(backgroundsFor(theme)[0]);
   };
@@ -214,7 +207,7 @@ export default function PortraitStudio({
       {/* ---------- Left: headline + outfit choice ---------- */}
       <div>
         <div className="mb-4 inline-flex items-center gap-1 rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-700">
-          {selectedTheme.emoji} <span>Make your furry friend this season&apos;s star!</span>
+          {selectedTheme.emoji} <span>Make your furry friend the star!</span>
         </div>
 
         <h1

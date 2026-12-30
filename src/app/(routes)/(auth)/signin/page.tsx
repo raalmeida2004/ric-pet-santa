@@ -3,15 +3,13 @@ import SignInForm from "./form";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import BrandLogo from "@/components/pets-santa/brand-logo";
-import { SITE_COPY } from "@/components/pets-santa/site-copy";
-import { isChristmasSeason } from "@/lib/season";
+import { SITE_COPY as copy } from "@/components/pets-santa/site-copy";
 
 export const metadata: Metadata = {
   title: "Sign In",
 };
 
 export default function SignInPage() {
-  const copy = SITE_COPY[isChristmasSeason() ? "christmas" : "everyday"];
 
   return (
     <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-slate-50/50 p-4 text-slate-800">

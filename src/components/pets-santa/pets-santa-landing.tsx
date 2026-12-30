@@ -14,16 +14,11 @@ import { useSession, signOut } from '@/lib/auth/client';
 import BrandLogo from './brand-logo';
 import ThemeShowcase from './theme-showcase';
 import ThemeNewsForm from './theme-news-form';
-import { ThemeCopyProvider, useSeason } from './season-provider';
-import { SITE_COPY } from './site-copy';
-import { ThemeId } from './types';
+import { useIsChristmas } from './season-provider';
+import { SITE_COPY as copy } from './site-copy';
 
 export default function PetsSantaLanding() {
-  const { isChristmas } = useSeason();
-  // The page wording follows the theme picked in the studio, which starts on the first one.
-  const [themeId, setThemeId] = useState<ThemeId>(themesFor(isChristmas)[0].id);
-  const isChristmasTheme = themeId === 'christmas';
-  const copy = isChristmasTheme ? SITE_COPY.christmas : SITE_COPY.everyday;
+  const isChristmas = useIsChristmas();
   const [isLoginOpen, setIsLoginOpen] = useState(false);
   const [openFaqId, setOpenFaqId] = useState<string | null>(null);
 
@@ -93,7 +88,6 @@ export default function PetsSantaLanding() {
   };
 
   return (
-    <ThemeCopyProvider isChristmasTheme={isChristmasTheme}>
     <div className={`min-h-screen flex flex-col justify-between transition-colors duration-300 ${isDarkMode ? 'ps-dark bg-slate-950 text-slate-100' : 'bg-slate-50/50 text-slate-800'}`}>
       
       {/* 1. Header (Navbar) */}
@@ -252,7 +246,7 @@ export default function PetsSantaLanding() {
 
         {/* 2. Hero Section: headline + outfit choice on the left, upload & generate on the right */}
         <section className="max-w-7xl mx-auto px-6 pt-12 pb-20 md:pt-16">
-          <PortraitStudio isDarkMode={isDarkMode} onThemeChange={setThemeId} />
+          <PortraitStudio isDarkMode={isDarkMode} />
         </section>
 
         {/* 3. Showcase: one card per theme */}
@@ -354,21 +348,12 @@ export default function PetsSantaLanding() {
               
               {/* Main Beagle Photo */}
               <div className="relative aspect-[3/2] w-full max-w-md rounded-3xl overflow-hidden shadow-2xl border-4 border-white/20 transform hover:scale-[1.02] transition-transform">
-                {isChristmasTheme ? (
-                  <img 
-                    src="/beagle_christmas_banner_1782113066947.jpg" 
-                    alt="Cheerful Christmas Beagle near Fireplace" 
-                    className="w-full h-full object-cover"
-                    referrerPolicy="no-referrer"
-                  />
-                ) : (
-                  <div
-                    aria-hidden
-                    className="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-900 to-yellow-600 text-8xl"
-                  >
-                    🐶👑
-                  </div>
-                )}
+                <div
+                  aria-hidden
+                  className="flex h-full w-full items-center justify-center bg-gradient-to-br from-blue-900 to-yellow-600 text-8xl"
+                >
+                  🐶👑
+                </div>
 
                 {/* Overlaid Badge - small capsule in bottom left of dog portrait */}
                 <div className="absolute bottom-4 left-4 bg-white text-slate-800 p-3 rounded-2xl shadow-xl flex items-center gap-2.5 max-w-[200px] border border-slate-100">
@@ -543,6 +528,5 @@ export default function PetsSantaLanding() {
       <LoginModal isOpen={isLoginOpen} onClose={() => setIsLoginOpen(false)} />
 
     </div>
-    </ThemeCopyProvider>
   );
 }

@@ -3,7 +3,7 @@
 import React from 'react';
 import { useSession } from '@/lib/auth/client';
 import { toast } from 'sonner';
-import { useSeason } from './season-provider';
+import { SITE_COPY as copy } from './site-copy';
 
 interface PricingSectionProps {
   isDarkMode: boolean;
@@ -11,7 +11,6 @@ interface PricingSectionProps {
 
 export default function PricingSection({ isDarkMode }: PricingSectionProps) {
   const { data: session } = useSession();
-  const { copy } = useSeason();
   const [isLoading, setIsLoading] = React.useState(false);
 
   const handleBuy = async () => {

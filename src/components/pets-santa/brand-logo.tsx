@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@/lib/utils";
-import { useSeason } from "./season-provider";
+import { SITE_COPY as copy } from "./site-copy";
 
 type BrandLogoSize = "sm" | "md" | "lg";
 
@@ -44,7 +44,6 @@ export default function BrandLogo({
   showSubtitle = false,
 }: BrandLogoProps) {
   const classes = sizeClasses[size];
-  const { copy } = useSeason();
 
   return (
     <span className={cn("flex items-center gap-2", className)}>

@@ -11,7 +11,7 @@ import {
 import { cn } from "@/lib/utils";
 import { isChristmasSeason } from "@/lib/season";
 import { SeasonProvider } from "@/components/pets-santa/season-provider";
-import { SITE_COPY } from "@/components/pets-santa/site-copy";
+import { SITE_COPY as copy } from "@/components/pets-santa/site-copy";
 
 // Costume My Pet typography (matches the original frontend project exactly)
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -54,7 +54,6 @@ const geistMono = localFont({
 export const revalidate = 3600;
 
 export function generateMetadata(): Metadata {
-  const copy = SITE_COPY[isChristmasSeason() ? "christmas" : "everyday"];
   return {
     title: copy.metaTitle,
     description: copy.metaDescription,
