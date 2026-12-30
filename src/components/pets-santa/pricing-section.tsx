@@ -3,6 +3,7 @@
 import React from 'react';
 import { useSession } from '@/lib/auth/client';
 import { toast } from 'sonner';
+import { useSeason } from './season-provider';
 
 interface PricingSectionProps {
   isDarkMode: boolean;
@@ -10,6 +11,7 @@ interface PricingSectionProps {
 
 export default function PricingSection({ isDarkMode }: PricingSectionProps) {
   const { data: session } = useSession();
+  const { copy } = useSeason();
   const [isLoading, setIsLoading] = React.useState(false);
 
   const handleBuy = async () => {
@@ -43,20 +45,20 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
       {/* section header */}
       <div className="mb-16">
         <div className="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-red-100 dark:bg-red-950/40 text-red-700 dark:text-red-400 text-xs font-bold uppercase mb-4 tracking-wider shadow-sm">
-          <span>🎁 Holiday Special: 2026 Season</span>
+          <span>{copy.pricingBadge}</span>
         </div>
         <h2 className={`text-4xl sm:text-5xl font-serif italic tracking-tight font-extrabold ${
           isDarkMode ? 'text-white' : 'text-slate-900'
         }`}>
-          Bring Christmas Joy to Your Pet's Photo
+          {copy.pricingTitle}
         </h2>
         <p className="text-slate-700 text-sm sm:text-base mt-4 max-w-2xl mx-auto leading-relaxed">
-          One simple pack. Top up your credits and generate festive portraits whenever inspiration strikes—no recurring subscriptions.
+          {copy.pricingText}
         </p>
       </div>
 
       <div className="flex justify-center">
-        {/* Holiday Pack: the single $10 / 200 credits tier */}
+        {/* The single $10 / 200 credits tier */}
         <div className={`w-full max-w-md rounded-[2.5rem] p-10 relative flex flex-col justify-between transition-all duration-300 transform hover:scale-[1.02] ${
           isDarkMode
             ? 'bg-gradient-to-b from-red-950/30 to-red-950/10 border-2 border-red-500 shadow-2xl shadow-red-950/30'
@@ -69,7 +71,7 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
 
           <div>
             <h3 className={`text-3xl font-extrabold tracking-tight ${isDarkMode ? 'text-white' : 'text-slate-900'}`}>
-              Holiday Pack
+              {copy.packName}
             </h3>
             <p className="text-slate-600 text-sm mt-2 leading-relaxed">
               Perfect for sharing with family and friends.
@@ -86,7 +88,7 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
 
             <ul className="space-y-4 my-8 text-sm">
               {[
-                '200 Holiday Credits',
+                copy.packCredits,
                 'High-quality downloads',
                 'All themes, outfits and backgrounds',
                 'Priority generation',
@@ -122,7 +124,7 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
         <div>
           <h4 className={`text-sm font-bold ${isDarkMode ? 'text-white' : 'text-slate-950'}`}>100% Happiness Guarantee</h4>
           <p className="text-xs text-slate-700 mt-1 leading-relaxed font-semibold">
-            If the generated AI robes or custom sticker placements don't look completely adorable and festive on your furry companion, send us a ticket within 14 days and we'll issue a full, instant refund. No questions asked!
+            If the generated AI robes or custom sticker placements don't look completely adorable on your furry companion, send us a ticket within 14 days and we'll issue a full, instant refund. No questions asked!
           </p>
         </div>
       </div>

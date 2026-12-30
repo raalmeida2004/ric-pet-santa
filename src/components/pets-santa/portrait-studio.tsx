@@ -4,7 +4,8 @@ import React, { useRef, useState } from 'react';
 import Link from 'next/link';
 import { Download, ImageIcon, Lock, RefreshCw, Sparkles } from 'lucide-react';
 import { toast } from 'sonner';
-import { OUTFITS, BACKGROUNDS, THEMES } from './data';
+import { OUTFITS, BACKGROUNDS, themesFor } from './data';
+import { useSeason } from './season-provider';
 import { BackgroundOption, Outfit, Theme } from './types';
 import { downloadImage } from '@/lib/download';
 import { useSession } from '@/lib/auth/client';
@@ -50,10 +51,13 @@ export default function PortraitStudio({ isDarkMode = false }: { isDarkMode?: bo
   const { data: session, isPending: isSessionPending } = useSession();
   const isLoggedIn = !!session?.user;
 
-  const [selectedTheme, setSelectedTheme] = useState<Theme>(THEMES[0]);
-  const [selectedOutfit, setSelectedOutfit] = useState<Outfit>(outfitsFor(THEMES[0])[0]);
+  const { isChristmas } = useSeason();
+  const themes = themesFor(isChristmas);
+
+  const [selectedTheme, setSelectedTheme] = useState<Theme>(themes[0]);
+  const [selectedOutfit, setSelectedOutfit] = useState<Outfit>(outfitsFor(themes[0])[0]);
   const [selectedBackground, setSelectedBackground] = useState<BackgroundOption>(
-    backgroundsFor(THEMES[0])[0],
+    backgroundsFor(themes[0])[0],
   );
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [isUploading, setIsUploading] = useState(false);
@@ -221,7 +225,7 @@ export default function PortraitStudio({ isDarkMode = false }: { isDarkMode?: bo
         <div className="mt-8">
           <StepHeading n={1} title="Choose a theme" hint="What is the picture for?" onDark={isDarkMode} />
           <div className="flex max-w-xl flex-wrap gap-2">
-            {THEMES.map((theme) => {
+            {themes.map((theme) => {
               const isSelected = selectedTheme.id === theme.id;
               return (
                 <button

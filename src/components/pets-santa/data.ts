@@ -12,12 +12,12 @@ export const THEMES: Theme[] = [
     promptScene: 'holiday scene with warm festive lighting, seasonal decorations, and cozy Christmas atmosphere'
   },
   {
-    id: 'valentine',
-    name: "Valentine's",
-    emoji: '💝',
-    label: 'Valentine',
-    promptPortrait: "sweet, photorealistic Valentine's Day",
-    promptScene: "scene with soft romantic lighting, tasteful red and pink Valentine's Day decorations, and a loving atmosphere"
+    id: 'storybook',
+    name: 'Storybook',
+    emoji: '📖',
+    label: 'Storybook',
+    promptPortrait: 'whimsical, photorealistic storybook',
+    promptScene: 'scene with cinematic lighting, rich storybook details, and an adventurous atmosphere'
   },
   {
     id: 'birthday',
@@ -28,22 +28,26 @@ export const THEMES: Theme[] = [
     promptScene: 'scene with bright cheerful lighting, colorful birthday decorations, and a happy party atmosphere'
   },
   {
+    id: 'valentine',
+    name: "Valentine's",
+    emoji: '💝',
+    label: 'Valentine',
+    promptPortrait: "sweet, photorealistic Valentine's Day",
+    promptScene: "scene with soft romantic lighting, tasteful red and pink Valentine's Day decorations, and a loving atmosphere"
+  },
+  {
     id: 'halloween',
     name: 'Halloween',
     emoji: '🎃',
     label: 'Halloween',
     promptPortrait: 'playful, photorealistic Halloween',
     promptScene: 'scene with moody golden lighting, friendly Halloween decorations, and a fun, not scary, atmosphere'
-  },
-  {
-    id: 'storybook',
-    name: 'Storybook',
-    emoji: '📖',
-    label: 'Storybook',
-    promptPortrait: 'whimsical, photorealistic storybook',
-    promptScene: 'scene with cinematic lighting, rich storybook details, and an adventurous atmosphere'
   }
 ];
+
+// Christmas is offered only in season. The first theme left is the one preselected.
+export const themesFor = (isChristmas: boolean) =>
+  THEMES.filter((theme) => isChristmas || theme.id !== 'christmas');
 
 // Outfits shown in the studio, grouped by theme
 export const OUTFITS: Outfit[] = [
@@ -396,14 +400,14 @@ export const FEATURES: Feature[] = [
   {
     id: 'outfits',
     title: 'One-Click Outfits',
-    description: 'Dress your pet for Christmas, Valentine\'s Day, a birthday, Halloween, or a storybook adventure.',
+    description: 'Pick a theme and dress your pet in a matching outfit with one click.',
     icon: 'Sparkles'
   },
   {
     id: 'scenes',
     title: 'Scenes & Props',
-    description: 'Choose a background that suits the occasion, from a cozy fireplace to a pumpkin patch or outer space.',
-    icon: 'TreePine'
+    description: 'Choose a background that suits the occasion, from a rose garden to a castle or outer space.',
+    icon: 'Image'
   },
   {
     id: 'downloads',
@@ -414,7 +418,7 @@ export const FEATURES: Feature[] = [
   {
     id: 'multiple',
     title: 'Multiple Styles from One Photo',
-    description: 'Generate other seasonal looks easily and pick your absolute favorite holiday art masterpiece.',
+    description: 'Try as many looks as you like from the same photo and keep your favorite.',
     icon: 'Palette'
   },
   {

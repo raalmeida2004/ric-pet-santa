@@ -3,20 +3,24 @@ import Link from "next/link";
 import SignUpForm from "./form";
 import { ArrowLeft } from "lucide-react";
 import BrandLogo from "@/components/pets-santa/brand-logo";
+import { SITE_COPY } from "@/components/pets-santa/site-copy";
+import { isChristmasSeason } from "@/lib/season";
 
 export const metadata: Metadata = {
   title: "Sign Up",
 };
 
 export default function SignUpPage() {
+  const copy = SITE_COPY[isChristmasSeason() ? "christmas" : "everyday"];
+
   return (
     <div className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-slate-50/50 p-4 py-10 text-slate-800">
-      {/* Festive background ornaments */}
+      {/* Background ornaments */}
       <div className="pointer-events-none absolute left-10 top-16 select-none text-7xl text-red-100">
-        🔔
+        {copy.authOrnaments[0]}
       </div>
       <div className="pointer-events-none absolute bottom-16 right-12 select-none text-8xl text-red-100">
-        🎁
+        {copy.authOrnaments[1]}
       </div>
 
       {/* Brand logo */}
@@ -31,7 +35,7 @@ export default function SignUpPage() {
             Create Account
           </h1>
           <p className="mt-2 text-sm text-slate-700">
-            Join Pet Pixie Studio and start making festive pet portraits
+            {copy.signUpLine}
           </p>
         </div>
 

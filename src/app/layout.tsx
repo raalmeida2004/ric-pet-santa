@@ -9,6 +9,9 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { cn } from "@/lib/utils";
+import { isChristmasSeason } from "@/lib/season";
+import { SeasonProvider } from "@/components/pets-santa/season-provider";
+import { SITE_COPY } from "@/components/pets-santa/site-copy";
 
 // Pet Pixie Studio typography (matches the original frontend project exactly)
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -47,15 +50,17 @@ const geistMono = localFont({
   weight: "100 900",
 });
 
-export const metadata: Metadata = {
-  title: "Pet Pixie Studio - AI Christmas Portrait Generator",
-  description:
-    "Upload a photo and instantly dress your pet in Santa, Elf, or Reindeer outfits—perfect for holiday cards and family letters.",
-  icons: {
-    icon: "/pets-santa-logo.svg",
-    shortcut: "/pets-santa-logo.svg",
-  },
-};
+// Pages are built ahead of time, so rebuild them hourly to notice a season change.
+export const revalidate = 3600;
+
+export function generateMetadata(): Metadata {
+  const copy = SITE_COPY[isChristmasSeason() ? "christmas" : "everyday"];
+  return {
+    title: copy.metaTitle,
+    description: copy.metaDescription,
+    icons: { icon: copy.logo, shortcut: copy.logo },
+  };
+}
 
 export default function RootLayout({
   children,
@@ -76,7 +81,9 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        <Providers>{children}</Providers>
+        <SeasonProvider isChristmas={isChristmasSeason()}>
+          <Providers>{children}</Providers>
+        </SeasonProvider>
       </body>
     </html>
   );
