@@ -28,7 +28,7 @@ export const THEMES: Theme[] = [
     promptScene: 'setting with soft, flattering light and a calm, dignified atmosphere',
     promptFinish: 'High quality, detailed, professional pet portrait. Do not add any writing or signature.',
     outfitTitle: 'Choose a style',
-    outfitHint: 'Keep your pet natural, or dress it up as a gentleman.'
+    outfitHint: 'Keep your pet natural, or dress it up as a gentleman or a lady.'
   },
   {
     id: 'birthday',
@@ -250,6 +250,15 @@ export const OUTFITS: Outfit[] = [
     iconName: 'DistinguishedGentleman',
     tagline: 'DISTINGUISHED GENTLEMAN',
     promptAccent: 'Paint it as an old master oil painting with rich colors and visible brushstrokes, shown inside an ornate antique gold frame that fills the edges of the picture. Dress the pet as a distinguished Victorian gentleman in a tailored dark tailcoat, a patterned silk waistcoat with a gold pocket watch chain, a white cravat, and a black top hat that leaves its eyes and ears visible'
+  },
+  {
+    id: 'lady',
+    themeId: 'classic',
+    name: 'Distinguished Lady',
+    emoji: '👒',
+    iconName: 'DistinguishedLady',
+    tagline: 'DISTINGUISHED LADY',
+    promptAccent: 'Paint it as an old master oil painting with rich colors and visible brushstrokes, shown inside an ornate antique gold frame that fills the edges of the picture. Dress the pet as a distinguished Victorian lady in an elegant emerald green velvet gown with a white lace collar, a pearl necklace, and a small feathered hat that leaves its eyes and ears visible'
   },
   {
     id: 'watercolor',
