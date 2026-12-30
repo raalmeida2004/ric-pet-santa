@@ -1,9 +1,55 @@
-import { Outfit, BackgroundOption, PresetPet, Feature, Testimonial, FAQ } from './types';
+import { Theme, Outfit, BackgroundOption, PresetPet, Feature, Testimonial, FAQ } from './types';
 
-// The 6 Christmas-themed styling outfits displayed in the screenshot grid
+// The occasions a portrait can be made for. To add one: add its id to ThemeId in
+// types.ts, a row here, then outfits and backgrounds below that use its themeId.
+export const THEMES: Theme[] = [
+  {
+    id: 'christmas',
+    name: 'Christmas',
+    emoji: '🎄',
+    label: 'Christmas',
+    promptPortrait: 'festive, photorealistic Christmas',
+    promptScene: 'holiday scene with warm festive lighting, seasonal decorations, and cozy Christmas atmosphere'
+  },
+  {
+    id: 'valentine',
+    name: "Valentine's",
+    emoji: '💝',
+    label: 'Valentine',
+    promptPortrait: "sweet, photorealistic Valentine's Day",
+    promptScene: "scene with soft romantic lighting, tasteful red and pink Valentine's Day decorations, and a loving atmosphere"
+  },
+  {
+    id: 'birthday',
+    name: 'Birthday',
+    emoji: '🎂',
+    label: 'Birthday',
+    promptPortrait: 'joyful, photorealistic birthday',
+    promptScene: 'scene with bright cheerful lighting, colorful birthday decorations, and a happy party atmosphere'
+  },
+  {
+    id: 'halloween',
+    name: 'Halloween',
+    emoji: '🎃',
+    label: 'Halloween',
+    promptPortrait: 'playful, photorealistic Halloween',
+    promptScene: 'scene with moody golden lighting, friendly Halloween decorations, and a fun, not scary, atmosphere'
+  },
+  {
+    id: 'storybook',
+    name: 'Storybook',
+    emoji: '📖',
+    label: 'Storybook',
+    promptPortrait: 'whimsical, photorealistic storybook',
+    promptScene: 'scene with cinematic lighting, rich storybook details, and an adventurous atmosphere'
+  }
+];
+
+// Outfits shown in the studio, grouped by theme
 export const OUTFITS: Outfit[] = [
   {
     id: 'santa',
+    themeId: 'christmas',
     name: "Santa's Suit",
     emoji: '🧑‍🎄',
     iconName: 'SantaSuit',
@@ -12,6 +58,7 @@ export const OUTFITS: Outfit[] = [
   },
   {
     id: 'elf',
+    themeId: 'christmas',
     name: 'Elf Costume',
     emoji: '🧝',
     iconName: 'ElfCostume',
@@ -20,6 +67,7 @@ export const OUTFITS: Outfit[] = [
   },
   {
     id: 'reindeer',
+    themeId: 'christmas',
     name: 'Reindeer Hoodie',
     emoji: '🦌',
     iconName: 'ReindeerHoodie',
@@ -28,6 +76,7 @@ export const OUTFITS: Outfit[] = [
   },
   {
     id: 'sweater',
+    themeId: 'christmas',
     name: 'Cozy Sweater',
     emoji: '🧥',
     iconName: 'CozySweater',
@@ -36,6 +85,7 @@ export const OUTFITS: Outfit[] = [
   },
   {
     id: 'winter',
+    themeId: 'christmas',
     name: 'Winter Wonderland',
     emoji: '❄️',
     iconName: 'WinterWonderland',
@@ -44,18 +94,128 @@ export const OUTFITS: Outfit[] = [
   },
   {
     id: 'gift',
+    themeId: 'christmas',
     name: 'Gift Box Surprise',
     emoji: '🎁',
     iconName: 'GiftBoxSurprise',
     tagline: 'GIFT BOX SURPRISE',
     promptAccent: 'nestled inside a giant glistening green and red striped gift wrapping paper catalog box, crowned with a large gold decorative silk bow'
+  },
+  {
+    id: 'cupid',
+    themeId: 'valentine',
+    name: 'Cupid Wings',
+    emoji: '💘',
+    iconName: 'CupidWings',
+    tagline: 'CUPID WINGS',
+    promptAccent: 'wearing small fluffy white cupid wings and a soft red sash decorated with tiny gold hearts'
+  },
+  {
+    id: 'bow-tie',
+    themeId: 'valentine',
+    name: 'Dapper Bow Tie',
+    emoji: '🎀',
+    iconName: 'DapperBowTie',
+    tagline: 'DAPPER BOW TIE',
+    promptAccent: 'wearing a smart red satin bow tie and a neat little black velvet waistcoat with a rose in the pocket'
+  },
+  {
+    id: 'heart-sweater',
+    themeId: 'valentine',
+    name: 'Heart Sweater',
+    emoji: '💗',
+    iconName: 'HeartSweater',
+    tagline: 'HEART SWEATER',
+    promptAccent: 'wearing a cozy hand-knitted pink sweater with a pattern of small red hearts'
+  },
+  {
+    id: 'party-hat',
+    themeId: 'birthday',
+    name: 'Party Hat',
+    emoji: '🥳',
+    iconName: 'PartyHat',
+    tagline: 'PARTY HAT',
+    promptAccent: 'wearing a colorful striped cone party hat with a fluffy pom-pom on top and a matching party bandana'
+  },
+  {
+    id: 'birthday-crown',
+    themeId: 'birthday',
+    name: 'Birthday Crown',
+    emoji: '👑',
+    iconName: 'BirthdayCrown',
+    tagline: 'BIRTHDAY CROWN',
+    promptAccent: 'wearing a sparkling gold birthday crown and a shiny blue satin sash'
+  },
+  {
+    id: 'confetti-tuxedo',
+    themeId: 'birthday',
+    name: 'Party Tuxedo',
+    emoji: '🎉',
+    iconName: 'PartyTuxedo',
+    tagline: 'PARTY TUXEDO',
+    promptAccent: 'wearing a smart little black tuxedo with a rainbow confetti-patterned bow tie'
+  },
+  {
+    id: 'pumpkin',
+    themeId: 'halloween',
+    name: 'Pumpkin Suit',
+    emoji: '🎃',
+    iconName: 'PumpkinSuit',
+    tagline: 'PUMPKIN SUIT',
+    promptAccent: 'wearing a round plush orange pumpkin costume with a little green leaf collar and stem hat'
+  },
+  {
+    id: 'wizard',
+    themeId: 'halloween',
+    name: 'Little Wizard',
+    emoji: '🧙',
+    iconName: 'LittleWizard',
+    tagline: 'LITTLE WIZARD',
+    promptAccent: 'wearing a flowing purple wizard robe with silver stars and a matching tall pointed hat'
+  },
+  {
+    id: 'vampire',
+    themeId: 'halloween',
+    name: 'Friendly Vampire',
+    emoji: '🧛',
+    iconName: 'FriendlyVampire',
+    tagline: 'FRIENDLY VAMPIRE',
+    promptAccent: 'wearing a black satin vampire cape with a tall red-lined collar and a small ruby medallion'
+  },
+  {
+    id: 'royal',
+    themeId: 'storybook',
+    name: 'Royal Robe',
+    emoji: '🤴',
+    iconName: 'RoyalRobe',
+    tagline: 'ROYAL ROBE',
+    promptAccent: 'wearing a regal deep blue velvet robe with white fur trim and a small golden jeweled crown'
+  },
+  {
+    id: 'superhero',
+    themeId: 'storybook',
+    name: 'Superhero Cape',
+    emoji: '🦸',
+    iconName: 'SuperheroCape',
+    tagline: 'SUPERHERO CAPE',
+    promptAccent: 'wearing a bright red superhero cape and a blue suit with a gold paw print emblem on the chest'
+  },
+  {
+    id: 'astronaut',
+    themeId: 'storybook',
+    name: 'Astronaut Suit',
+    emoji: '🧑‍🚀',
+    iconName: 'AstronautSuit',
+    tagline: 'ASTRONAUT SUIT',
+    promptAccent: 'wearing a detailed white astronaut suit with colorful mission patches and an open helmet collar'
   }
 ];
 
-// Beautiful customizable backgrounds for the Christmas portraits
+// Backgrounds shown in the studio, grouped by theme. The name is also used in the AI prompt.
 export const BACKGROUNDS: BackgroundOption[] = [
   {
     id: 'fireplace',
+    themeId: 'christmas',
     name: 'Cozy Fireplace',
     style: 'linear-gradient(to right, #1e1b4b, #311005)',
     colorClass: 'bg-amber-950 text-amber-200',
@@ -63,6 +223,7 @@ export const BACKGROUNDS: BackgroundOption[] = [
   },
   {
     id: 'snowy-forest',
+    themeId: 'christmas',
     name: 'Snowy Pine Forest',
     style: 'linear-gradient(to bottom, #0f172a, #1e3a8a)',
     colorClass: 'bg-slate-900 text-sky-200',
@@ -70,6 +231,7 @@ export const BACKGROUNDS: BackgroundOption[] = [
   },
   {
     id: 'warm-lights',
+    themeId: 'christmas',
     name: 'Warm Joyous Lights',
     style: 'radial-gradient(circle, #270606 0%, #0c0202 100%)',
     colorClass: 'bg-red-950 text-red-100',
@@ -77,6 +239,7 @@ export const BACKGROUNDS: BackgroundOption[] = [
   },
   {
     id: 'starry-night',
+    themeId: 'christmas',
     name: 'Midnight Stars',
     style: 'linear-gradient(to right, #020617, #0f172a)',
     colorClass: 'bg-neutral-950 text-indigo-300',
@@ -84,6 +247,7 @@ export const BACKGROUNDS: BackgroundOption[] = [
   },
   {
     id: 'candy-cane',
+    themeId: 'christmas',
     name: 'Candy Cane Red',
     style: 'linear-gradient(45deg, #7f1d1d, #991b1b)',
     colorClass: 'bg-red-900 text-pink-100',
@@ -91,10 +255,107 @@ export const BACKGROUNDS: BackgroundOption[] = [
   },
   {
     id: 'vintage-gold',
+    themeId: 'christmas',
     name: 'Vintage Luxe Gold',
     style: 'linear-gradient(to right, #451a03, #78350f)',
     colorClass: 'bg-yellow-950 text-yellow-200',
     emoji: '👑'
+  },
+  {
+    id: 'rose-garden',
+    themeId: 'valentine',
+    name: 'Rose Garden',
+    style: 'linear-gradient(to right, #9f1239, #fb7185)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🌹'
+  },
+  {
+    id: 'candlelit-room',
+    themeId: 'valentine',
+    name: 'Candlelit Room',
+    style: 'linear-gradient(to right, #450a0a, #b45309)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🕯️'
+  },
+  {
+    id: 'heart-balloons',
+    themeId: 'valentine',
+    name: 'Heart Balloon Studio',
+    style: 'linear-gradient(to right, #be185d, #f9a8d4)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🎈'
+  },
+  {
+    id: 'balloon-party',
+    themeId: 'birthday',
+    name: 'Balloon Party Room',
+    style: 'linear-gradient(to right, #1d4ed8, #f472b6)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🎈'
+  },
+  {
+    id: 'cake-table',
+    themeId: 'birthday',
+    name: 'Birthday Cake Table',
+    style: 'linear-gradient(to right, #9d174d, #fbbf24)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🎂'
+  },
+  {
+    id: 'garden-party',
+    themeId: 'birthday',
+    name: 'Garden Party',
+    style: 'linear-gradient(to right, #166534, #86efac)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🌼'
+  },
+  {
+    id: 'pumpkin-patch',
+    themeId: 'halloween',
+    name: 'Pumpkin Patch',
+    style: 'linear-gradient(to right, #7c2d12, #f97316)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🎃'
+  },
+  {
+    id: 'moonlit-manor',
+    themeId: 'halloween',
+    name: 'Moonlit Old Manor',
+    style: 'linear-gradient(to right, #1e1b4b, #6d28d9)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🌕'
+  },
+  {
+    id: 'autumn-forest',
+    themeId: 'halloween',
+    name: 'Foggy Autumn Forest',
+    style: 'linear-gradient(to right, #431407, #a16207)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🍂'
+  },
+  {
+    id: 'castle-hall',
+    themeId: 'storybook',
+    name: 'Castle Throne Room',
+    style: 'linear-gradient(to right, #1e3a8a, #ca8a04)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🏰'
+  },
+  {
+    id: 'city-skyline',
+    themeId: 'storybook',
+    name: 'City Skyline Rooftop',
+    style: 'linear-gradient(to right, #0f172a, #0ea5e9)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🏙️'
+  },
+  {
+    id: 'outer-space',
+    themeId: 'storybook',
+    name: 'Deep Space Starfield',
+    style: 'linear-gradient(to right, #020617, #581c87)',
+    colorClass: 'bg-slate-900 text-white',
+    emoji: '🚀'
   }
 ];
 
@@ -134,14 +395,14 @@ export const PRESET_PETS: PresetPet[] = [
 export const FEATURES: Feature[] = [
   {
     id: 'outfits',
-    title: 'One-Click Christmas Outfits',
-    description: 'Instantly transform your pet into Santa, Elf, or Reindeer styles with perfectly matched attire.',
+    title: 'One-Click Outfits',
+    description: 'Dress your pet for Christmas, Valentine\'s Day, a birthday, Halloween, or a storybook adventure.',
     icon: 'Sparkles'
   },
   {
     id: 'scenes',
-    title: 'Holiday Scenes & Props',
-    description: 'Add twinkling holiday trees, soft candlelight, gifts, snow, and cozy fireplaces automatically.',
+    title: 'Scenes & Props',
+    description: 'Choose a background that suits the occasion, from a cozy fireplace to a pumpkin patch or outer space.',
     icon: 'TreePine'
   },
   {
@@ -218,7 +479,7 @@ export const FAQS: FAQ[] = [
   {
     id: 'multi',
     question: 'Can I generate multiple styles with the same pet photo?',
-    answer: 'Yes! You can instantly experiment with all six festive holiday outfits (Santa’s Suit, Elf Costume, Reindeer Hoodie, Cozy Sweater, Winter Wonderland, and Gift Box Surprise) and keep your favorite.'
+    answer: 'Yes! Pick a different theme, outfit, or background and generate again with the same photo. Each new portrait uses 20 credits.'
   },
   {
     id: 'free',

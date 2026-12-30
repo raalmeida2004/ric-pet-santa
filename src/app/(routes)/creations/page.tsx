@@ -39,7 +39,7 @@ function getOutfitLabel(outfitId: string | null) {
 }
 
 function getBackgroundLabel(backgroundId: string | null) {
-  if (!backgroundId) return 'Holiday scene';
+  if (!backgroundId) return 'Scene';
   return BACKGROUNDS.find((item) => item.id === backgroundId)?.name ?? backgroundId;
 }
 
@@ -241,7 +241,7 @@ export default function CreationsPage() {
                       onClick={() =>
                         void downloadImage(
                           task.generatedImageUrl!,
-                          `Pets_Santa_AI_Portrait_${task.outfitId ?? 'pet'}.png`,
+                          `Pet_Pixie_Portrait_${task.outfitId ?? 'pet'}.png`,
                         )
                       }
                       className="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-600 hover:text-emerald-700"

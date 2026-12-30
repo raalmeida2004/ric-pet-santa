@@ -2,8 +2,21 @@
  * Pet Pixie Studio Types Definitions
  */
 
+export type ThemeId = 'christmas' | 'valentine' | 'birthday' | 'halloween' | 'storybook';
+
+// An occasion. Each outfit and background belongs to one theme through themeId.
+export interface Theme {
+  id: ThemeId;
+  name: string; // Shown on the theme button
+  emoji: string;
+  label: string; // Used in "Create a ... Portrait"
+  promptPortrait: string; // Completes "Create a ... portrait of the pet"
+  promptScene: string; // Completes "Place the pet in a <background name> ..."
+}
+
 export interface Outfit {
-  id: string;
+  id: string; // Unique across all themes; saved with each portrait
+  themeId: ThemeId;
   name: string;
   emoji: string;
   iconName: string;
@@ -12,7 +25,8 @@ export interface Outfit {
 }
 
 export interface BackgroundOption {
-  id: string;
+  id: string; // Unique across all themes; saved with each portrait
+  themeId: ThemeId;
   name: string;
   style: string;
   colorClass: string;

@@ -88,7 +88,7 @@ export default function PricingSection({ isDarkMode }: PricingSectionProps) {
               {[
                 '200 Holiday Credits',
                 'High-quality downloads',
-                'All Christmas styles',
+                'All themes, outfits and backgrounds',
                 'Priority generation',
                 'No expiration',
               ].map((feature) => (
