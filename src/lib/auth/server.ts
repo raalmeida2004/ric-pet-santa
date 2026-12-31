@@ -2,6 +2,7 @@ import { db } from "@/db";
 import { betterAuth } from "better-auth";
 import { username } from "better-auth/plugins";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
+import { recordAdSignup } from "@/lib/ads/record-signup";
 import { restrictedUsernames } from "./usernames";
 console.log("[auth config] accountLinking enabled:", true);
 export const auth = betterAuth({
@@ -15,6 +16,15 @@ export const auth = betterAuth({
       usernameValidator: (value) => !restrictedUsernames.includes(value),
       usernameNormalization: (value) => value.toLowerCase(),
   })],
+  databaseHooks: {
+    user: {
+      create: {
+        after: async (user, context) => {
+          await recordAdSignup(user.id, context?.headers?.get("cookie"));
+        },
+      },
+    },
+  },
   emailAndPassword: {
     enabled: true,
   },

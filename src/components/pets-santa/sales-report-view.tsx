@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 import type { SalesReport } from '@/lib/billing/sales-report';
+import AdReport from './ad-report';
 import BrandLogo from './brand-logo';
 
 function money(amount: number, currency: string) {
@@ -95,6 +96,50 @@ export default function SalesReportView({ report }: { report: SalesReport }) {
           <p className={empty}>No customer portraits yet.</p>
         )}
 
+        <h2 className="mt-10 text-xl font-bold text-slate-900">Ads and social posts</h2>
+        <p className="mt-1 text-base text-slate-700">
+          Make a different link for every post, and always use that link in the post. Then you can see which one works.
+        </p>
+        {report.ads ? (
+          <AdReport ads={report.ads} />
+        ) : (
+          <p className={empty}>Ads can&apos;t be read. Run npm run shop:setup on your laptop first.</p>
+        )}
+
+        {!!report.gifts?.length && (
+          <>
+            <h2 className="mt-10 text-xl font-bold text-slate-900">Gift codes</h2>
+            <p className="mt-1 text-base text-slate-700">Sales are what people bought after using the code.</p>
+            <div className={box}>
+              <table className="w-full text-left">
+                <thead className="border-b border-slate-200 bg-slate-50">
+                  <tr>
+                    <th className={th}>Code</th>
+                    <th className={`${th} text-right`}>Credits each</th>
+                    <th className={`${th} text-right`}>People</th>
+                    <th className={`${th} text-right`}>Buyers</th>
+                    <th className={`${th} text-right`}>Sales</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {report.gifts.map((gift) => (
+                    <tr key={gift.code} className="border-b border-slate-100 last:border-0">
+                      <td className={`${td} font-semibold`}>{gift.code}</td>
+                      <td className={`${td} text-right`}>{gift.credits}</td>
+                      <td className={`${td} whitespace-nowrap text-right`}>
+                        {gift.used}
+                        {gift.maxUses !== null && ` of ${gift.maxUses}`}
+                      </td>
+                      <td className={`${td} text-right`}>{gift.buyers}</td>
+                      <td className={`${td} text-right`}>{money(gift.salesCents, 'usd')}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
         <h2 className="mt-10 text-xl font-bold text-slate-900">Latest sales</h2>
         {report.latest.length ? (
           <div className={box}>
@@ -149,7 +194,7 @@ export default function SalesReportView({ report }: { report: SalesReport }) {
 
         <h2 className="mt-10 text-xl font-bold text-slate-900">New theme email list</h2>
         {report.newsEmails === null ? (
-          <p className={empty}>The list can&apos;t be read. Add the theme_news_signup table to the database first.</p>
+          <p className={empty}>The list can&apos;t be read. Run npm run shop:setup on your laptop first.</p>
         ) : report.newsEmails.length ? (
           <>
             <p className="mt-1 text-base text-slate-700">

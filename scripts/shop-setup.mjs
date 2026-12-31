@@ -1,5 +1,5 @@
 /**
- * Adds the tables for reviews and the new-theme email list if they are missing,
+ * Adds the tables for reviews, the new-theme email list and ads if they are missing,
  * then makes one account the shop owner. Safe to run more than once.
  *
  *   npm run shop:setup
@@ -19,6 +19,7 @@ try {
 const TABLES = [
   ["review", "0004_reviews.sql"],
   ["theme_news_signup", "0005_theme_news.sql"],
+  ["ad", "0006_ads.sql"],
 ];
 
 const url = process.env.DATABASE_URL;

@@ -9,6 +9,7 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import { cn } from "@/lib/utils";
+import AdVisit from "@/components/ad-visit";
 import { isChristmasSeason } from "@/lib/season";
 import { SeasonProvider } from "@/components/pets-santa/season-provider";
 import { SITE_COPY as copy } from "@/components/pets-santa/site-copy";
@@ -82,6 +83,7 @@ export default function RootLayout({
       >
         <SeasonProvider isChristmas={isChristmasSeason()}>
           <Providers>{children}</Providers>
+          <AdVisit />
         </SeasonProvider>
       </body>
     </html>

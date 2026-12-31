@@ -1,4 +1,4 @@
-import { and, count, countDistinct, desc, eq, like, ne, not, sql, sum } from "drizzle-orm";
+import { count, countDistinct, desc, eq, ne, sql, sum } from "drizzle-orm";
 import { db } from "@/db";
 import { user } from "@/db/schema/auth";
 import { creditTransaction, payment } from "@/db/schema/billing";
@@ -6,19 +6,17 @@ import { generationTask } from "@/db/schema/generation";
 import { review } from "@/db/schema/review";
 import { themeNewsSignup } from "@/db/schema/theme-news";
 import { OWNER_ROLE } from "@/lib/auth/owner";
+import { getAdReport, getGiftReport } from "@/lib/ads/ad-report";
+import { isRealSale, isTestPayment } from "./real-sale";
 import { lookName } from "./usage";
 
 const DAYS = 30;
-
-// Stripe marks practice payments in the session id, so they never count as sales.
-const isTestPayment = like(payment.stripeSessionId, "cs\\_test\\_%");
-const isRealSale = and(eq(payment.status, "completed"), not(isTestPayment));
 
 export async function getSalesReport(now: Date = new Date()) {
   const since = new Date(now.getTime() - DAYS * 24 * 60 * 60 * 1000);
   const recentSale = sql`${payment.createdAt} >= ${since.toISOString()}::timestamp`;
 
-  const [totals, [buyers], [tests], [customers], latest, usage, reviews, newsEmails] = await Promise.all([
+  const [totals, [buyers], [tests], [customers], latest, usage, reviews, newsEmails, ads, gifts] = await Promise.all([
     db
       .select({
         currency: payment.currency,
@@ -90,6 +88,8 @@ export async function getSalesReport(now: Date = new Date()) {
       .orderBy(desc(themeNewsSignup.createdAt))
       .then((rows) => rows.map((row) => row.email))
       .catch(() => null),
+    getAdReport().catch(() => null),
+    getGiftReport().catch(() => null),
   ]);
 
   const looks = new Map<string, { name: string; portraits: number; byBuyers: number }>();
@@ -119,6 +119,8 @@ export async function getSalesReport(now: Date = new Date()) {
     ownerPortraits,
     reviews,
     newsEmails,
+    ads,
+    gifts,
   };
 }
 
