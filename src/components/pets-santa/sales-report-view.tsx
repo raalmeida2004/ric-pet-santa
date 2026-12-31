@@ -3,6 +3,7 @@ import { ArrowLeft } from 'lucide-react';
 import type { SalesReport } from '@/lib/billing/sales-report';
 import AdReport from './ad-report';
 import BrandLogo from './brand-logo';
+import OwnerReview from './owner-review';
 
 function money(amount: number, currency: string) {
   return new Intl.NumberFormat('en-US', { style: 'currency', currency: currency.toUpperCase() }).format(amount / 100);
@@ -171,21 +172,19 @@ export default function SalesReportView({ report }: { report: SalesReport }) {
         )}
 
         <h2 className="mt-10 text-xl font-bold text-slate-900">Reviews</h2>
-        {report.reviews.length ? (
+        <p className="mt-1 text-base text-slate-700">
+          The customer sees your reply on their review page. Everyone sees it once the review is on the site.
+        </p>
+        {report.reviews === null ? (
+          <p className={empty}>Reviews can&apos;t be read. Run npm run shop:setup on your laptop first.</p>
+        ) : report.reviews.length ? (
           <ul className="mt-3 space-y-3">
             {report.reviews.map((item) => (
-              <li key={item.id} className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                <p className="text-lg" role="img" aria-label={`${item.rating} out of 5 stars`}>
-                  {'⭐'.repeat(item.rating)}
-                </p>
-                <p className="mt-2 whitespace-pre-wrap break-words text-base text-slate-900">{item.comment}</p>
-                <p className="mt-2 text-sm text-slate-700">
-                  {item.displayName}
-                  {item.updatedAt && `, ${item.updatedAt.toLocaleDateString('en-US', { dateStyle: 'medium' })}`}
-                  {' · '}
-                  {item.mayPublish ? 'You may show this publicly' : 'Private: do not show this publicly'}
-                </p>
-              </li>
+              <OwnerReview
+                key={item.id}
+                item={item}
+                date={item.updatedAt?.toLocaleDateString('en-US', { dateStyle: 'medium' }) ?? null}
+              />
             ))}
           </ul>
         ) : (

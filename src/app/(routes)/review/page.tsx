@@ -13,6 +13,7 @@ export default function ReviewPage() {
   const [comment, setComment] = React.useState('');
   const [displayName, setDisplayName] = React.useState('');
   const [mayPublish, setMayPublish] = React.useState(false);
+  const [reply, setReply] = React.useState<string | null>(null);
   const [isSaving, setIsSaving] = React.useState(false);
   const [isDone, setIsDone] = React.useState(false);
 
@@ -26,6 +27,7 @@ export default function ReviewPage() {
       setComment(mine.comment);
       setDisplayName(mine.displayName);
       setMayPublish(mine.mayPublish);
+      setReply(mine.reply);
     })();
   }, []);
 
@@ -85,6 +87,13 @@ export default function ReviewPage() {
                 Good or bad, please be honest. It helps us make better portraits.
               </p>
             </div>
+
+            {reply && (
+              <div className="rounded-xl bg-red-50 p-4">
+                <p className="text-base font-bold text-slate-900">Reply from Costume My Pet</p>
+                <p className="mt-1 whitespace-pre-wrap break-words text-base text-slate-800">{reply}</p>
+              </div>
+            )}
 
             <fieldset>
               <legend className="text-base font-bold text-slate-900">Your rating</legend>

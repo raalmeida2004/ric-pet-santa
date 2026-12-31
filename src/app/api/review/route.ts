@@ -27,6 +27,7 @@ export async function GET(): Promise<NextResponse> {
       comment: review.comment,
       displayName: review.displayName,
       mayPublish: review.mayPublish,
+      reply: review.reply,
     })
     .from(review)
     .where(eq(review.userId, session.user.id))

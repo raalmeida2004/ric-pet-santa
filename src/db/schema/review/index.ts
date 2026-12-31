@@ -14,6 +14,7 @@ export const review = pgTable("review", {
   displayName: text("displayName").notNull(), // The name the customer chose to show
   mayPublish: boolean("mayPublish").default(false).notNull(), // The customer's OK
   approved: boolean("approved").default(false).notNull(), // The owner's OK
+  reply: text("reply"), // The owner's answer
   createdAt: timestamp("createdAt").defaultNow(),
   updatedAt: timestamp("updatedAt").defaultNow(),
 }).enableRLS();

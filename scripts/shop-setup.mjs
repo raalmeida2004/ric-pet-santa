@@ -1,5 +1,5 @@
 /**
- * Adds the tables for reviews, the new-theme email list and ads if they are missing,
+ * Adds the tables and fields for reviews, theme emails and ads if they are missing,
  * then makes one account the shop owner. Safe to run more than once.
  *
  *   npm run shop:setup
@@ -16,10 +16,12 @@ try {
   // dotenv is optional
 }
 
-const TABLES = [
+// [table, its script, field]. With a field, the script adds just that field.
+const CHANGES = [
   ["review", "0004_reviews.sql"],
   ["theme_news_signup", "0005_theme_news.sql"],
   ["ad", "0006_ads.sql"],
+  ["review", "0007_review_reply.sql", "reply"],
 ];
 
 const url = process.env.DATABASE_URL;
@@ -32,16 +34,23 @@ const db = postgres(url, { prepare: false, max: 1, idle_timeout: 60, connect_tim
 
 try {
   console.log();
-  for (const [table, file] of TABLES) {
-    const [{ found }] = await db`select to_regclass(${`public.${table}`}) is not null as found`;
+  for (const [table, file, field] of CHANGES) {
+    const label = field ? `${table} ${field}` : table;
+    const [{ found }] = await db`
+      select exists (
+        select 1 from information_schema.columns
+        where table_schema = 'public' and table_name = ${table}
+          and (${field ?? null}::text is null or column_name = ${field ?? null})
+      ) as found
+    `;
     if (found) {
-      console.log(`  ✅ ${table}: already there`);
+      console.log(`  ✅ ${label}: already there`);
       continue;
     }
     const script = await readFile(new URL(`../drizzle/${file}`, import.meta.url), "utf8");
     // All or nothing, so a failure can't leave half a table behind.
     await db.begin((tx) => tx.unsafe(script));
-    console.log(`  ✅ ${table}: added`);
+    console.log(`  ✅ ${label}: added`);
   }
 
   const prompt = createInterface({ input: process.stdin, output: process.stdout });

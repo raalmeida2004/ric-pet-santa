@@ -13,6 +13,7 @@ import PricingSection from './pricing-section';
 import { useSession, signOut } from '@/lib/auth/client';
 import BrandLogo from './brand-logo';
 import ThemeShowcase from './theme-showcase';
+import SiteReviews from './site-reviews';
 import ThemeNewsForm from './theme-news-form';
 import { useIsChristmas } from './season-provider';
 import { SITE_COPY as copy } from './site-copy';
@@ -368,6 +369,8 @@ export default function PetsSantaLanding() {
 
           </div>
         </section>
+
+        <SiteReviews />
 
         {/* Brand Pricing Plans Section - Directly Embedded */}
         <div className={`border-t ${isDarkMode ? 'border-slate-900 bg-slate-950/20' : 'border-slate-150 bg-slate-50/20'}`}>

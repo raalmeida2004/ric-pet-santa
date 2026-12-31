@@ -3,10 +3,10 @@ import { db } from "@/db";
 import { user } from "@/db/schema/auth";
 import { creditTransaction, payment } from "@/db/schema/billing";
 import { generationTask } from "@/db/schema/generation";
-import { review } from "@/db/schema/review";
 import { themeNewsSignup } from "@/db/schema/theme-news";
 import { OWNER_ROLE } from "@/lib/auth/owner";
 import { getAdReport, getGiftReport } from "@/lib/ads/ad-report";
+import { getAllReviews } from "@/lib/reviews/queries";
 import { isRealSale, isTestPayment } from "./real-sale";
 import { lookName } from "./usage";
 
@@ -69,19 +69,8 @@ export async function getSalesReport(now: Date = new Date()) {
         sql`by_owner`,
         sql`by_buyer`,
       ),
-    db
-      .select({
-        id: review.id,
-        rating: review.rating,
-        comment: review.comment,
-        displayName: review.displayName,
-        mayPublish: review.mayPublish,
-        updatedAt: review.updatedAt,
-      })
-      .from(review)
-      .orderBy(desc(review.updatedAt))
-      .limit(50),
-    // null means the list can't be read, usually because its table isn't added yet.
+    // From here on, null means it can't be read, usually because its table isn't added yet.
+    getAllReviews().catch(() => null),
     db
       .select({ email: themeNewsSignup.email })
       .from(themeNewsSignup)
